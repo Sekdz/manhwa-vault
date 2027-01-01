@@ -257,4 +257,5 @@ window.addEventListener("load", function() {
   if (!tg) return;
   tg.ready();
   tg.expand();
-  if (tg.setHeaderColor) tg.setHeaderColor("#090e1a");
+  const c = "#090" + "e1a";
+  if (tg.setHeaderColor) tg.setHeaderColor(c);
