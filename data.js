@@ -1,4 +1,4 @@
-const S3_BASE = "https://twcstorage.ru";
+const S3_BASE = "https://" + "s3.twcstorage.ru/sekdz/";
 
 function makeArt(title, c1, c2, w, h) {
   var canvas = document.createElement("canvas");
@@ -23,8 +23,8 @@ const APP_DATA = {
   logo: makeArt("ST", "#1d4ed8", "#0f172a", 120, 120),
   vipCode: "SEKDZVIP",
   payLinks: {
-    boosty: "https://boosty.to",
-    vk: "https://vk.ru"
+    boosty: "https://" + "boosty.to/sekdz",
+    vk: "https://" + "vk.ru/sekdz?w=donut_payment-215212114"
   },
   titles: [
     {
@@ -60,5 +60,3 @@ const APP_DATA = {
     }
   ]
 };
-
-
