@@ -19,7 +19,7 @@ const APP_DATA = {
   logo: makeArt("ST", "#1d4ed8", "#0f172a", 120, 120),
   vipCode: "SEKDZVIP",
   payLinks: {
-    boosty: "",
+    boosty: "https://" + "boosty.to/sekdz",
     vk: "https://" + "https://vk.com"
   },
   titles: [
@@ -31,7 +31,27 @@ const APP_DATA = {
       banner: S3_BASE + "images/GA6OxbZa0AAutyy_upscayl_2x_digital-art-4x.png",
       chapters: [
         { id: "dl_Za4Lf7s3", num: "1", name: "Глава 1", views: 366, thanks: 41, vip: false, folder: "ch1/", count: 53, ext: "png" },
-        { id: "ch_vip_2", num: "2", name: "Глава 2", views: 220, thanks: 19, vip: true, pages: [makeArt("VIP Глава 2 — Стр. 1", "#1e3a8a", "#090e1a", 720, 1050)] }
+        { id: "ch_vip_155", num: "155", name: "Глава 155 (Ранний доступ)", views: 220, thanks: 19, vip: true, pages: [makeArt("Глава 155 — Стр. 1", "#1e3a8a", "#090e1a", 720, 1050)] }
+      ]
+    },
+    {
+      id: "t2",
+      title: "Брак со злодеем",
+      desc: "Перевод команды SEKDZ TEAM.",
+      cover: makeArt("Брак со злодеем", "#1e40af", "#0f172a", 300, 440),
+      banner: makeArt("БРАК СО ЗЛОДЕЕМ", "#1e3a8a", "#0f172a", 800, 400),
+      chapters: [
+        { id: "ch_t2_61", num: "61", name: "Глава 61 (Ранний доступ)", views: 145, thanks: 12, vip: true, pages: [makeArt("Глава 61 — Стр. 1", "#1e3a8a", "#090e1a", 720, 1050)] }
+      ]
+    },
+    {
+      id: "t3",
+      title: "Плачь, а лучше умоляй",
+      desc: "Перевод команды SEKDZ TEAM.",
+      cover: makeArt("Плачь, а лучше...", "#312e81", "#090e1a", 300, 440),
+      banner: makeArt("ПЛАЧЬ, А ЛУЧШЕ УМОЛЯЙ", "#312e81", "#090e1a", 800, 400),
+      chapters: [
+        { id: "ch_t3_96", num: "96", name: "Глава 96 (Ранний доступ)", views: 190, thanks: 24, vip: true, pages: [makeArt("Глава 96 — Стр. 1", "#312e81", "#090e1a", 720, 1050)] }
       ]
     }
   ]
