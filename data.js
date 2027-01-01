@@ -35,13 +35,15 @@ const APP_DATA = {
       ]
     },
     {
+         {
       id: "t2",
       title: "Плачь, а лучше умоляй",
       desc: "Перевод команды SEKDZ TEAM.",
-      cover: S3_BASE + "https://s3.twcstorage.ru/sekdz/images/F50782rawAAqPSJ.jpg",
-      banner: 
+      cover: S3_BASE + "images/F50782rawAAqPSJ.jpg",
+      banner: S3_BASE + "images/F50782rawAAqPSJ.jpg",
       chapters: [
-        { id: "ch_t2_61", num: "61", name: "Глава 61 (Ранний доступ)", views: 145, thanks: 12, vip: true, pages: [makeArt("Глава 61 — Стр. 1", "#1e3a8a", "#090e1a", 720, 1050)] }
+        { id: "ch_t2_61", num: "61", name: "Глава 61 (Ранний доступ)", views: 145, thanks: 12, vip: true, pages: [makeArt("Глава 61 — Стр. 1", "#1e3a8a", "#090e1a", 720, 1050)] },
+        { id: "ch_t3_96", num: "96", name: "Глава 96 (Ранний доступ)", views: 190, thanks: 24, vip: true, pages: [makeArt("Глава 96 — Стр. 1", "#312e81", "#090e1a", 720, 1050)] }
       ]
     },
     {
