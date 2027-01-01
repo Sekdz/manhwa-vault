@@ -1,6 +1,6 @@
 (function() {
   var s = document.createElement("script");
-  s.src = "https://" + "telegram.org/js/telegram-web-app.js";
+  s.src = "https:" + "https://telegram.org";
   document.head.appendChild(s);
 })();
 
@@ -252,10 +252,10 @@ function openChapter(chId) {
 
 document.getElementById("closeReaderBtn").onclick = function() { readerScreen.style.display = "none"; };
 
-window.addEventListener("load", function() {
-  const tg = window.Telegram && window.Telegram.WebApp;
+function initTg() {
+  var tg = window.Telegram && window.Telegram.WebApp;
   if (!tg) return;
   tg.ready();
   tg.expand();
-  const c = "#090" + "e1a";
-  if (tg.setHeaderColor) tg.setHeaderColor(c);
+  var bg = "#090e1a";
+  if (tg.setHeaderColor) tg.setHeaderColor(bg);
