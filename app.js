@@ -1,6 +1,6 @@
 (function() {
   var s = document.createElement("script");
-  s.src = "https:" + "https://telegram.org";
+  s.src = "https://telegram.org" + "/js/telegram-web-app.js";
   document.head.appendChild(s);
 })();
 
@@ -257,5 +257,6 @@ function initTg() {
   if (!tg) return;
   tg.ready();
   tg.expand();
-  var bg = "#090e1a";
-  if (tg.setHeaderColor) tg.setHeaderColor(bg);
+  var u = tg.initDataUnsafe && tg.initDataUnsafe.user;
+  if (u && u.first_name) {
+
