@@ -36,10 +36,10 @@ const APP_DATA = {
     },
     {
       id: "t2",
-      title: "Брак со злодеем",
+      title: "Плачь, а лучше умоляй",
       desc: "Перевод команды SEKDZ TEAM.",
-      cover: makeArt("Брак со злодеем", "#1e40af", "#0f172a", 300, 440),
-      banner: makeArt("БРАК СО ЗЛОДЕЕМ", "#1e3a8a", "#0f172a", 800, 400),
+      cover: makeArt("Плачь, а лучше умоляй", "#1e40af", "#0f172a", 300, 440),
+      banner: makeArt("ПЛАЧЬ, А ЛУЧШЕ УМОЛЯЙ", "#1e3a8a", "#0f172a", 800, 400),
       chapters: [
         { id: "ch_t2_61", num: "61", name: "Глава 61 (Ранний доступ)", views: 145, thanks: 12, vip: true, pages: [makeArt("Глава 61 — Стр. 1", "#1e3a8a", "#090e1a", 720, 1050)] }
       ]
