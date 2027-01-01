@@ -1,6 +1,6 @@
 (function() {
   var s = document.createElement("script");
-  s.src = "https://telegram.org";
+  s.src = "https://" + "telegram.org/js/telegram-web-app.js";
   document.head.appendChild(s);
 })();
 
@@ -99,6 +99,7 @@ function switchTab(tabName) {
 document.querySelectorAll(".nav-item").forEach(function(item) { item.onclick = function() { switchTab(item.dataset.tab); }; });
 document.getElementById("openPremBtn").onclick = function() { switchTab("premium"); };
 document.getElementById("openCatBtn").onclick = function() { switchTab("catalog"); };
+
 function handlePay(method) {
   const url = APP_DATA.payLinks[method];
   const tg = window.Telegram && window.Telegram.WebApp;
@@ -256,23 +257,4 @@ window.addEventListener("load", function() {
   if (!tg) return;
   tg.ready();
   tg.expand();
-  const bg = "#090e1a";
-  if (tg.setHeaderColor) tg.setHeaderColor(bg);
-  if (tg.setBackgroundColor) tg.setBackgroundColor(bg);
-  const user = tg.initDataUnsafe && tg.initDataUnsafe.user;
-  if (user && user.first_name) {
-    currentUserName = user.first_name;
-    document.getElementById("userName").textContent = user.first_name;
-  }
-  const startParam = tg.initDataUnsafe && tg.initDataUnsafe.start_param;
-  if (startParam) {
-    if (startParam.toUpperCase() === APP_DATA.vipCode.toUpperCase()) {
-      isVip = true;
-      localStorage.setItem("sekdz_vip", "1");
-      updateVipUI();
-      switchTab("account");
-    } else if (chapterMap[startParam]) {
-      openChapter(startParam);
-    }
-  }
-});
+  if (tg.setHeaderColor) tg.setHeaderColor("#090e1a");
