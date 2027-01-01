@@ -19,8 +19,8 @@ const APP_DATA = {
   logo: makeArt("ST", "#1d4ed8", "#0f172a", 120, 120),
   vipCode: "SEKDZVIP",
   payLinks: {
-    boosty: "https://" + "boosty.to/sekdz",
-    vk: "https://" + "https://vk.com"
+    boosty: "https://boosty.to" + "/sekdz",
+    vk: "https://vk.ru" + "/sekdz?w=donut_payment-215212114"
   },
   titles: [
     {
