@@ -4,11 +4,12 @@
   document.head.appendChild(tgScript);
 })();
 
-function s3Pages(folder, count, ext) {
-  var arr = new Array();
+function s3Pages(folder, count, ext, prefix) {
+  var arr = [];
+  var filePrefix = prefix || "";
   for (var i = 1; i <= count; i++) {
     var num = i < 10 ? "0" + i : "" + i;
-    arr.push(S3_BASE + folder + num + "." + (ext || "png"));
+    arr.push(S3_BASE + folder + filePrefix + num + "." + (ext || "png"));
   }
   return arr;
 }
@@ -112,6 +113,7 @@ document.getElementById("vipActivateBtn").onclick = function() {
     alert("Неверный код. Актуальный код можно найти в закрытом посте на Boosty или VK Donut.");
   }
 };
+
 const titleScreen = document.getElementById("titleScreen");
 let sortOldestFirst = true;
 let openedTitle = null;
@@ -124,9 +126,8 @@ function renderChaptersList() {
   arr.forEach(function(ch) {
     const row = document.createElement("div");
     row.className = "chapter-item";
-    const viewsCount = (ch.views || 0) + (localStorage.getItem("view_" + ch.id) ? 1 : 0);
     const tag = ch.vip ? '<span class="chapter-tag vip">Premium 🔒</span>' : '<span class="chapter-tag">Читать</span>';
-    row.innerHTML = '<div class="chapter-name">' + ch.name + '</div><div class="chapter-right"><span class="chapter-views">👁 ' + viewsCount + '</span>' + tag + '</div>';
+    row.innerHTML = '<div class="chapter-name">' + ch.name + '</div><div class="chapter-right">' + tag + '</div>';
     row.onclick = function() { openChapter(ch.id); };
     list.appendChild(row);
   });
@@ -181,7 +182,7 @@ function renderComments() {
   const listEl = document.getElementById("commentsList");
   listEl.innerHTML = "";
   const raw = localStorage.getItem("comm_" + activeChapter.id);
-  const saved = raw ? JSON.parse(raw) : new Array();
+  const saved = raw ? JSON.parse(raw) : [];
   saved.forEach(function(c) {
     const div = document.createElement("div");
     div.className = "comment-item";
@@ -197,7 +198,7 @@ document.getElementById("sendCommentBtn").onclick = function() {
   if (!txt) return;
   const key = "comm_" + activeChapter.id;
   const raw = localStorage.getItem(key);
-  const saved = raw ? JSON.parse(raw) : new Array();
+  const saved = raw ? JSON.parse(raw) : [];
   saved.unshift({ author: currentUserName, text: txt });
   localStorage.setItem(key, JSON.stringify(saved));
   inp.value = "";
@@ -214,13 +215,11 @@ function openChapter(chId) {
     return;
   }
   activeChapter = ch;
-  localStorage.setItem("view_" + ch.id, "1");
-  renderChaptersList();
 
   document.getElementById("readerTitle").textContent = ch.titleObj.title + " — " + ch.name;
   const readerPages = document.getElementById("readerPages");
   readerPages.innerHTML = "";
-  const urls = ch.pages ? ch.pages : s3Pages(ch.folder, ch.count, ch.ext);
+  const urls = ch.pages ? ch.pages : s3Pages(ch.folder, ch.count, ch.ext, ch.prefix);
   urls.forEach(function(src) {
     const img = document.createElement("img");
     img.src = src; img.loading = "lazy";
@@ -248,19 +247,3 @@ window.addEventListener("load", function() {
   if (tg) {
     tg.ready(); tg.expand();
     if (tg.setHeaderColor) tg.setHeaderColor("#090e1a");
-    if (tg.setBackgroundColor) tg.setBackgroundColor("#090e1a");
-    const user = tg.initDataUnsafe && tg.initDataUnsafe.user;
-    if (user && user.first_name) {
-      currentUserName = user.first_name;
-      document.getElementById("userName").textContent = user.first_name;
-    }
-    const startParam = tg.initDataUnsafe && tg.initDataUnsafe.start_param;
-    if (startParam) {
-      if (startParam.toUpperCase() === APP_DATA.vipCode.toUpperCase()) {
-        isVip = true; localStorage.setItem("sekdz_vip", "1"); updateVipUI(); switchTab("account");
-      } else if (chapterMap[startParam]) {
-        openChapter(startParam);
-      }
-    }
-  }
-});
