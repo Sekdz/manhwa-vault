@@ -1,4 +1,4 @@
-const S3_BASE = "https://s3.twcstorage.ru" + "/sekdz/";
+const S3_BASE = "https://twcstorage.ru" + "/sekdz/";
 
 function makeArt(title, c1, c2, w, h) {
   var c = document.createElement("canvas");
@@ -41,6 +41,7 @@ const APP_DATA = {
       cover: S3_BASE + "images/F50782rawAAqPSJ.jpg",
       banner: S3_BASE + "images/F50782rawAAqPSJ.jpg",
       chapters: [
+        { id: "ch_t2_1", num: "1", name: "Глава 1", thanks: 30, vip: false, folder: "t2/ch1/", prefix: "01_", count: 53, ext: "jpg" },
         { id: "ch_t3_96", num: "96", name: "Глава 96 (Ранний доступ)", thanks: 24, vip: true, pages: [makeArt("Глава 96 — Стр. 1", "#312e81", "#090e1a", 720, 1050)] }
       ]
     },
