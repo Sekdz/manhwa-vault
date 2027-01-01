@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Sekdz</title>
+  <title>SEKDZ TEAM</title>
   <style>
     :root {
       --bg-main: #090e1a;
@@ -24,19 +24,18 @@
     }
     .brand-header { display: flex; align-items: center; gap: 12px; padding: 16px 16px 12px; }
     .brand-logo { width: 40px; height: 40px; border-radius: 12px; object-fit: cover; border: 1px solid var(--border-subtle); background: var(--bg-card); }
-    .brand-sub { font-size: 10px; font-weight: 700; letter-spacing: 1.2px; text-transform: uppercase; color: var(--text-muted); }
-    .brand-title { font-size: 19px; font-weight: 800; line-height: 1.1; color: #ffffff; }
+    .brand-sub { font-size: 15px; font-weight: 800; letter-spacing: 0.8px; text-transform: uppercase; color: #ffffff; }
     .hero-wrap { padding: 4px 16px 0; }
-    .hero-banner { position: relative; width: 100%; height: 185px; border-radius: 18px; overflow: hidden; border: 1px solid var(--border-subtle); cursor: pointer; background: var(--bg-card); }
-    .hero-banner img { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .hero-overlay { position: absolute; inset: 0; background: linear-gradient(to top, rgba(9, 14, 26, 0.96) 5%, rgba(9, 14, 26, 0.35) 55%, transparent 100%); display: flex; flex-direction: column; justify-content: flex-end; padding: 16px; }
+    .hero-banner { position: relative; width: 100%; height: 195px; border-radius: 18px; overflow: hidden; border: 1px solid var(--border-subtle); cursor: pointer; background: var(--bg-card); }
+    .hero-banner img { width: 100%; height: 100%; object-fit: cover; object-position: center 20%; display: block; }
+    .hero-overlay { position: absolute; inset: 0; background: linear-gradient(to top, rgba(9, 14, 26, 0.96) 5%, rgba(9, 14, 26, 0.3) 55%, transparent 100%); display: flex; flex-direction: column; justify-content: flex-end; padding: 16px; }
     .hero-title { font-size: 20px; font-weight: 800; color: #fff; text-shadow: 0 2px 8px rgba(0,0,0,0.6); }
     .hero-dots { display: flex; justify-content: center; align-items: center; gap: 6px; margin-top: 10px; }
     .dot { width: 6px; height: 6px; border-radius: 99px; background: #23314d; transition: all 0.25s ease; cursor: pointer; }
     .dot.active { width: 18px; background: var(--accent); box-shadow: 0 0 8px var(--accent-glow); }
     .premium-box { margin: 16px 16px 0; padding: 16px; border-radius: 18px; background: linear-gradient(135deg, #10192e 0%, #152342 100%); border: 1px solid var(--border-subtle); display: flex; align-items: center; justify-content: space-between; gap: 12px; }
     .premium-text { font-size: 13px; line-height: 1.4; color: #cbd5e1; }
-    .premium-btn { flex-shrink: 0; display: inline-flex; align-items: center; gap: 6px; padding: 10px 16px; border-radius: 12px; border: none; background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%); color: #ffffff; font-size: 14px; font-weight: 700; cursor: pointer; box-shadow: 0 4px 14px var(--accent-glow); }
+    .premium-btn { flex-shrink: 0; display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 10px 16px; border-radius: 12px; border: none; background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%); color: #ffffff; font-size: 14px; font-weight: 700; cursor: pointer; box-shadow: 0 4px 14px var(--accent-glow); }
     .section-head { display: flex; align-items: center; justify-content: space-between; padding: 20px 16px 12px; }
     .section-title { font-size: 18px; font-weight: 800; color: #fff; }
     .arrow-btn { width: 34px; height: 34px; border-radius: 10px; background: var(--bg-card); border: 1px solid var(--border-subtle); color: var(--text-muted); display: flex; align-items: center; justify-content: center; cursor: pointer; }
@@ -59,27 +58,39 @@
     .pay-icon.vk-ic { background: #0077ff; color: #fff; font-size: 15px; }
     .pay-title { font-size: 15px; font-weight: 800; color: #ffffff; }
     .pay-sub { margin-top: 3px; font-size: 12px; color: var(--text-muted); }
-    .info-card { margin: 16px; padding: 18px; border-radius: 18px; background: var(--bg-card); border: 1px solid var(--border-subtle); }
+    .info-card { margin: 12px 16px; padding: 18px; border-radius: 18px; background: var(--bg-card); border: 1px solid var(--border-subtle); }
     .info-card h2 { font-size: 17px; margin-bottom: 6px; }
     .info-card p { font-size: 13px; color: var(--text-muted); line-height: 1.5; }
+    .code-row { display: flex; gap: 8px; margin-top: 12px; }
+    .code-input { flex: 1; background: #090e1a; border: 1px solid var(--border-subtle); border-radius: 12px; padding: 10px 12px; color: #fff; font-size: 14px; outline: none; }
     .bottom-nav { position: fixed; left: 14px; right: 14px; bottom: 14px; z-index: 50; height: 64px; border-radius: 22px; background: rgba(13, 21, 38, 0.85); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border: 1px solid rgba(110, 155, 255, 0.16); display: flex; justify-content: space-around; align-items: center; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.55); }
     .nav-item { display: flex; flex-direction: column; align-items: center; gap: 4px; color: var(--text-muted); font-size: 11px; font-weight: 600; cursor: pointer; padding: 6px 12px; border-radius: 14px; }
     .nav-item.active { color: var(--accent); }
     .nav-icon-wrap { width: 32px; height: 26px; border-radius: 9px; display: flex; align-items: center; justify-content: center; font-size: 16px; }
     .nav-item.active .nav-icon-wrap { background: rgba(59, 130, 246, 0.18); }
-    #readerScreen { display: none; position: fixed; inset: 0; z-index: 100; background: #060911; overflow-y: auto; flex-direction: column; }
-    .reader-top { position: sticky; top: 0; z-index: 10; background: rgba(9, 14, 26, 0.92); backdrop-filter: blur(10px); padding: 14px 16px; display: flex; align-items: center; gap: 12px; border-bottom: 1px solid var(--border-subtle); }
+
+    .overlay-screen { display: none; position: fixed; inset: 0; z-index: 90; background: var(--bg-main); overflow-y: auto; flex-direction: column; padding-bottom: 30px; }
+    #readerScreen { z-index: 100; background: #060911; padding-bottom: 0; }
+    .top-bar { position: sticky; top: 0; z-index: 10; background: rgba(9, 14, 26, 0.92); backdrop-filter: blur(10px); padding: 14px 16px; display: flex; align-items: center; gap: 12px; border-bottom: 1px solid var(--border-subtle); }
     .back-btn { background: none; border: none; color: var(--accent); font-size: 15px; font-weight: 700; cursor: pointer; }
-    .reader-title { font-size: 15px; font-weight: 700; color: #fff; }
+    .top-title { font-size: 15px; font-weight: 700; color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .title-hero { display: flex; gap: 14px; padding: 16px; }
+    .title-hero img { width: 115px; height: 164px; border-radius: 14px; object-fit: cover; border: 1px solid var(--border-subtle); flex-shrink: 0; }
+    .title-meta h1 { font-size: 18px; font-weight: 800; margin-bottom: 8px; }
+    .title-meta p { font-size: 13px; color: var(--text-muted); line-height: 1.45; }
+    .chapter-item { margin: 0 16px 10px; padding: 14px 16px; border-radius: 14px; background: var(--bg-card); border: 1px solid var(--border-subtle); display: flex; justify-content: space-between; align-items: center; cursor: pointer; }
+    .chapter-name { font-size: 14px; font-weight: 700; }
+    .chapter-tag { font-size: 11px; font-weight: 700; padding: 4px 8px; border-radius: 8px; background: rgba(59, 130, 246, 0.16); color: var(--accent); }
+    .chapter-tag.vip { background: rgba(249, 115, 22, 0.18); color: #fb923c; }
     .reader-pages img { width: 100%; max-width: 720px; display: block; margin: 0 auto; }
+    .reader-footer { padding: 20px 16px 40px; display: flex; gap: 10px; max-width: 720px; margin: 0 auto; width: 100%; }
   </style>
 </head>
 <body>
   <div class="brand-header">
     <img id="brandLogo" class="brand-logo" alt="logo" />
     <div>
-      <div class="brand-sub" id="brandSub">TEAM LIBRARY</div>
-      <div class="brand-title" id="brandTitle">Vault</div>
+      <div class="brand-sub" id="brandSub">SEKDZ TEAM</div>
     </div>
   </div>
 
@@ -122,12 +133,16 @@
       <div class="pay-card vk" id="payVk">
         <div class="pay-icon vk-ic">VK</div>
         <div class="pay-title">VK Donut</div>
-        <div class="pay-sub">Нужна привязка</div>
+        <div class="pay-sub">Подписка ВКонтакте</div>
       </div>
     </div>
     <div class="info-card">
-      <h2>Что даёт подписка</h2>
-      <p>Ранний доступ ко всем новым главам команды, закрытым экстрам и чтению без ожидания.</p>
+      <h2>Активация по коду для донов</h2>
+      <p>Введите секретный код из закрытого поста на Boosty или VK Donut, чтобы открыть ранние главы.</p>
+      <div class="code-row">
+        <input type="text" id="vipInput" class="code-input" placeholder="Введите код..." />
+        <button class="premium-btn" id="vipActivateBtn">Активировать</button>
+      </div>
     </div>
   </div>
 
@@ -145,12 +160,32 @@
     <div class="nav-item" data-tab="account"><div class="nav-icon-wrap">☺</div><span>Аккаунт</span></div>
   </nav>
 
-  <div id="readerScreen">
-    <div class="reader-top">
+  <div id="titleScreen" class="overlay-screen">
+    <div class="top-bar">
+      <button class="back-btn" id="closeTitleBtn">← Назад</button>
+      <div class="top-title" id="titleScreenHeader">Тайтл</div>
+    </div>
+    <div class="title-hero">
+      <img id="titleCover" alt="cover" />
+      <div class="title-meta">
+        <h1 id="titleName">Название</h1>
+        <p id="titleDesc">Описание тайтла</p>
+      </div>
+    </div>
+    <div class="section-head" style="padding-top: 6px;"><div class="section-title">Список глав</div></div>
+    <div id="titleChaptersList"></div>
+  </div>
+
+  <div id="readerScreen" class="overlay-screen">
+    <div class="top-bar">
       <button class="back-btn" id="closeReaderBtn">← Назад</button>
-      <div class="reader-title" id="readerTitle">Глава</div>
+      <div class="top-title" id="readerTitle">Глава</div>
     </div>
     <div class="reader-pages" id="readerPages"></div>
+    <div class="reader-footer">
+      <button class="premium-btn" style="flex:1; background:#1e293b; box-shadow:none;" id="toChaptersBtn">Список глав</button>
+      <button class="premium-btn" style="flex:1;" id="nextChapterBtn">Следующая глава →</button>
+    </div>
   </div>
   <script>
     (function() {
@@ -159,61 +194,71 @@
       document.head.appendChild(tgScript);
     })();
 
+    const S3_BASE = "https://" + "s3.twcstorage.ru/sekdz/";
+
     function makeArt(title, c1, c2, w, h) {
       var canvas = document.createElement('canvas');
-      canvas.width = w;
-      canvas.height = h;
+      canvas.width = w; canvas.height = h;
       var ctx = canvas.getContext('2d');
       var grad = ctx.createLinearGradient(0, 0, w, h);
-      grad.addColorStop(0, c1);
-      grad.addColorStop(1, c2);
-      ctx.fillStyle = grad;
-      ctx.fillRect(0, 0, w, h);
+      grad.addColorStop(0, c1); grad.addColorStop(1, c2);
+      ctx.fillStyle = grad; ctx.fillRect(0, 0, w, h);
       ctx.fillStyle = 'rgba(255,255,255,0.88)';
       ctx.font = 'bold ' + Math.round(w / 14) + 'px sans-serif';
-      ctx.textAlign = 'center';
-      ctx.textBaseline = 'middle';
+      ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
       ctx.fillText(title, w / 2, h / 2);
       return canvas.toDataURL('image/png');
     }
 
+    function s3Pages(folder, count, ext) {
+      var arr = [];
+      for (var i = 1; i <= count; i++) {
+        var num = i < 10 ? "0" + i : "" + i;
+        arr.push(S3_BASE + folder + num + "." + (ext || "png"));
+      }
+      return arr;
+    }
+
     const CONFIG = {
       teamName: "SEKDZ TEAM",
-      appName: "Sekdz",
-      logo: makeArt("BV", "#1d4ed8", "#0f172a", 120, 120),
-      payLinks: { boosty: "", vk: "" },
-      banners: [
-        { title: "Баллада о войне", chapterId: "dl_Za4Lf7s3", image: makeArt("БАЛЛАДА О ВОЙНЕ", "#1e3a8a", "#0f172a", 800, 400) },
-        { title: "Дитя дурных кровей", chapterId: "ch_94", image: makeArt("ДИТЯ ДУРНЫХ КРОВЕЙ", "#312e81", "#090e1a", 800, 400) }
-      ],
+      logo: makeArt("ST", "#1d4ed8", "#0f172a", 120, 120),
+      vipCode: "SEKDZVIP",
+      payLinks: {
+        boosty: "",
+        vk: "https://" + "https://vk.com"
+      },
       titles: [
-        { title: "Баллада о войне", chapterId: "dl_Za4Lf7s3", cover: makeArt("Баллада", "#1e40af", "#0f172a", 300, 440) },
-        { title: "Дитя дурных кровей", chapterId: "ch_94", cover: makeArt("Дитя кровей", "#1d4ed8", "#172554", 300, 440) },
-        { title: "Месть гончей железной...", chapterId: "dl_Za4Lf7s3", cover: makeArt("Месть гончей", "#2563eb", "#090e1a", 300, 440) }
+        {
+          id: "t1",
+          title: "Операция: Настоящая любовь",
+          desc: "Перевод команды SEKDZ TEAM. Новые главы выходят регулярно!",
+          cover: S3_BASE + "images/GA6OxbZa0AAutyy_upscayl_2x_digital-art-4x.png",
+          banner: S3_BASE + "images/GA6OxbZa0AAutyy_upscayl_2x_digital-art-4x.png",
+          chapters: [
+            { id: "dl_Za4Lf7s3", name: "Глава 1", vip: false, folder: "ch1/", count: 53, ext: "png" },
+            { id: "ch_vip_2", name: "Глава 2 (Ранний доступ)", vip: true, pages: [makeArt("VIP Глава 2 — Стр. 1", "#1e3a8a", "#090e1a", 720, 1050)] }
+          ]
+        }
       ]
     };
 
-    const chapters = {
-      "dl_Za4Lf7s3": {
-        title: "Баллада о войне — Глава 96",
-        pages: [
-          makeArt("Глава 96 — Страница 1", "#1e293b", "#0f172a", 720, 1050),
-          makeArt("Глава 96 — Страница 2", "#1e3a8a", "#0f172a", 720, 1050),
-          makeArt("Глава 96 — Страница 3", "#172554", "#090e1a", 720, 1050)
-        ]
-      },
-      "ch_94": {
-        title: "Дитя дурных кровей — Глава 94",
-        pages: [
-          makeArt("Глава 94 — Страница 1", "#1e3a8a", "#090e1a", 720, 1050),
-          makeArt("Глава 94 — Страница 2", "#1e293b", "#090e1a", 720, 1050)
-        ]
-      }
-    };
+    const chapterMap = {};
+    CONFIG.titles.forEach(function(t) {
+      t.chapters.forEach(function(ch, index) {
+        ch.titleObj = t;
+        ch.nextChapter = t.chapters[index + 1] || null;
+        chapterMap[ch.id] = ch;
+      });
+    });
+
+    let isVip = localStorage.getItem("sekdz_vip") === "1";
+    function updateVipUI() {
+      document.getElementById("userStatus").textContent = isVip ? "Статус: Premium активен ✦" : "Статус: Базовый доступ";
+    }
+    updateVipUI();
 
     document.getElementById("brandLogo").src = CONFIG.logo;
     document.getElementById("brandSub").textContent = CONFIG.teamName;
-    document.getElementById("brandTitle").textContent = CONFIG.appName;
 
     let currentBanner = 0;
     const heroImg = document.getElementById("heroImg");
@@ -223,12 +268,12 @@
 
     function renderBanner(idx) {
       currentBanner = idx;
-      const b = CONFIG.banners[idx];
-      heroImg.src = b.image;
-      heroTitle.textContent = b.title;
-      heroBanner.onclick = function() { openChapter(b.chapterId); };
+      const t = CONFIG.titles[idx];
+      heroImg.src = t.banner || t.cover;
+      heroTitle.textContent = t.title;
+      heroBanner.onclick = function() { openTitle(t.id); };
       heroDots.innerHTML = "";
-      CONFIG.banners.forEach(function(_, i) {
+      CONFIG.titles.forEach(function(_, i) {
         const dot = document.createElement("div");
         dot.className = "dot" + (i === idx ? " active" : "");
         dot.onclick = function(e) { e.stopPropagation(); renderBanner(i); };
@@ -236,25 +281,27 @@
       });
     }
     renderBanner(0);
-    setInterval(function() { renderBanner((currentBanner + 1) % CONFIG.banners.length); }, 5000);
+    if (CONFIG.titles.length > 1) {
+      setInterval(function() { renderBanner((currentBanner + 1) % CONFIG.titles.length); }, 5000);
+    }
 
-    function createCard(item) {
+    function createCard(t) {
       const div = document.createElement("div");
       div.className = "manga-card";
       const img = document.createElement("img");
-      img.className = "manga-cover"; img.src = item.cover; img.alt = item.title;
+      img.className = "manga-cover"; img.src = t.cover; img.alt = t.title;
       const name = document.createElement("div");
-      name.className = "manga-name"; name.textContent = item.title;
+      name.className = "manga-name"; name.textContent = t.title;
       div.appendChild(img); div.appendChild(name);
-      div.onclick = function() { openChapter(item.chapterId); };
+      div.onclick = function() { openTitle(t.id); };
       return div;
     }
 
     const continueRow = document.getElementById("continueRow");
     const catalogGrid = document.getElementById("catalogGrid");
-    CONFIG.titles.forEach(function(item) {
-      continueRow.appendChild(createCard(item));
-      catalogGrid.appendChild(createCard(item));
+    CONFIG.titles.forEach(function(t) {
+      continueRow.appendChild(createCard(t));
+      catalogGrid.appendChild(createCard(t));
     });
 
     function switchTab(tabName) {
@@ -274,26 +321,85 @@
       const tg = window.Telegram && window.Telegram.WebApp;
       if (url && tg && tg.openLink) tg.openLink(url);
       else if (url) window.open(url, "_blank");
-      else alert("Выбран способ: " + (method === "boosty" ? "Boosty" : "VK Donut") + ".\nУкажите ссылку в CONFIG.payLinks.");
+      else alert("Укажите ссылку на ваш Boosty в CONFIG.payLinks.boosty.");
     }
-
     document.getElementById("payBoosty").onclick = function() { handlePay("boosty"); };
     document.getElementById("payVk").onclick = function() { handlePay("vk"); };
+
+    document.getElementById("vipActivateBtn").onclick = function() {
+      const val = document.getElementById("vipInput").value.trim().toUpperCase();
+      if (val === CONFIG.vipCode.toUpperCase()) {
+        isVip = true;
+        localStorage.setItem("sekdz_vip", "1");
+        updateVipUI();
+        alert("Premium успешно активирован! Все закрытые главы открыты.");
+      } else {
+        alert("Неверный код. Актуальный код можно найти в закрытом посте на Boosty или VK Donut.");
+      }
+    };
+
+    const titleScreen = document.getElementById("titleScreen");
+
+    function openTitle(titleId) {
+      const t = CONFIG.titles.find(function(x) { return x.id === titleId; });
+      if (!t) return;
+      document.getElementById("titleScreenHeader").textContent = t.title;
+      document.getElementById("titleCover").src = t.cover;
+      document.getElementById("titleName").textContent = t.title;
+      document.getElementById("titleDesc").textContent = t.desc || "";
+
+      const list = document.getElementById("titleChaptersList");
+      list.innerHTML = "";
+      t.chapters.forEach(function(ch) {
+        const row = document.createElement("div");
+        row.className = "chapter-item";
+        const tag = ch.vip ? '<span class="chapter-tag vip">Premium 🔒</span>' : '<span class="chapter-tag">Читать</span>';
+        row.innerHTML = '<div class="chapter-name">' + ch.name + '</div>' + tag;
+        row.onclick = function() { openChapter(ch.id); };
+        list.appendChild(row);
+      });
+      titleScreen.style.display = "flex";
+      titleScreen.scrollTop = 0;
+    }
+    document.getElementById("closeTitleBtn").onclick = function() { titleScreen.style.display = "none"; };
 
     const readerScreen = document.getElementById("readerScreen");
     const readerTitle = document.getElementById("readerTitle");
     const readerPages = document.getElementById("readerPages");
+    const nextChapterBtn = document.getElementById("nextChapterBtn");
 
-    function openChapter(id) {
-      const ch = chapters[id];
+    function openChapter(chId) {
+      const ch = chapterMap[chId];
       if (!ch) return;
-      readerTitle.textContent = ch.title;
+      if (ch.vip && !isVip) {
+        readerScreen.style.display = "none";
+        titleScreen.style.display = "none";
+        switchTab("premium");
+        alert("Эта глава доступна только подписчикам Premium. Оформите подписку на Boosty / VK Donut или введите секретный код.");
+        return;
+      }
+
+      readerTitle.textContent = ch.titleObj.title + " — " + ch.name;
       readerPages.innerHTML = "";
-      ch.pages.forEach(function(src) {
+      const urls = ch.pages ? ch.pages : s3Pages(ch.folder, ch.count, ch.ext);
+      urls.forEach(function(src) {
         const img = document.createElement("img");
         img.src = src; img.loading = "lazy";
         readerPages.appendChild(img);
       });
+
+      if (ch.nextChapter) {
+        nextChapterBtn.style.display = "inline-flex";
+        nextChapterBtn.onclick = function() { openChapter(ch.nextChapter.id); };
+      } else {
+        nextChapterBtn.style.display = "none";
+      }
+
+      document.getElementById("toChaptersBtn").onclick = function() {
+        readerScreen.style.display = "none";
+        openTitle(ch.titleObj.id);
+      };
+
       readerScreen.style.display = "flex";
       readerScreen.scrollTop = 0;
     }
@@ -309,9 +415,19 @@
         const user = tg.initDataUnsafe && tg.initDataUnsafe.user;
         if (user && user.first_name) document.getElementById("userName").textContent = user.first_name;
         const startParam = tg.initDataUnsafe && tg.initDataUnsafe.start_param;
-        if (startParam && chapters[startParam]) openChapter(startParam);
+        if (startParam) {
+          if (startParam.toUpperCase() === CONFIG.vipCode.toUpperCase()) {
+            isVip = true;
+            localStorage.setItem("sekdz_vip", "1");
+            updateVipUI();
+            switchTab("account");
+          } else if (chapterMap[startParam]) {
+            openChapter(startParam);
+          }
+        }
       }
     });
   </script>
 </body>
 </html>
+
