@@ -21,7 +21,6 @@
       --text-main: #f1f5f9;
       --text-muted: #8b9bb4;
     }
-
     * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
@@ -30,342 +29,59 @@
       padding-bottom: 95px;
       overflow-x: hidden;
     }
-
-    .brand-header {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      padding: 16px 16px 12px;
-    }
-    .brand-logo {
-      width: 40px;
-      height: 40px;
-      border-radius: 12px;
-      object-fit: cover;
-      border: 1px solid var(--border-subtle);
-      background: var(--bg-card);
-    }
-    .brand-sub {
-      font-size: 10px;
-      font-weight: 700;
-      letter-spacing: 1.2px;
-      text-transform: uppercase;
-      color: var(--text-muted);
-    }
-    .brand-title {
-      font-size: 19px;
-      font-weight: 800;
-      line-height: 1.1;
-      color: #ffffff;
-    }
-
+    .brand-header { display: flex; align-items: center; gap: 12px; padding: 16px 16px 12px; }
+    .brand-logo { width: 40px; height: 40px; border-radius: 12px; object-fit: cover; border: 1px solid var(--border-subtle); background: var(--bg-card); }
+    .brand-sub { font-size: 10px; font-weight: 700; letter-spacing: 1.2px; text-transform: uppercase; color: var(--text-muted); }
+    .brand-title { font-size: 19px; font-weight: 800; line-height: 1.1; color: #ffffff; }
     .hero-wrap { padding: 4px 16px 0; }
-    .hero-banner {
-      position: relative;
-      width: 100%;
-      height: 185px;
-      border-radius: 18px;
-      overflow: hidden;
-      border: 1px solid var(--border-subtle);
-      cursor: pointer;
-      background: var(--bg-card);
-    }
-    .hero-banner img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-    .hero-overlay {
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(to top, rgba(9, 14, 26, 0.96) 5%, rgba(9, 14, 26, 0.35) 55%, transparent 100%);
-      display: flex;
-      flex-direction: column;
-      justify-content: flex-end;
-      padding: 16px;
-    }
-    .hero-title {
-      font-size: 20px;
-      font-weight: 800;
-      color: #fff;
-      text-shadow: 0 2px 8px rgba(0,0,0,0.6);
-    }
-    .hero-dots {
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      gap: 6px;
-      margin-top: 10px;
-    }
-    .dot {
-      width: 6px;
-      height: 6px;
-      border-radius: 99px;
-      background: #23314d;
-      transition: all 0.25s ease;
-      cursor: pointer;
-    }
-    .dot.active {
-      width: 18px;
-      background: var(--accent);
-      box-shadow: 0 0 8px var(--accent-glow);
-    }
-
-    .premium-box {
-      margin: 16px 16px 0;
-      padding: 16px;
-      border-radius: 18px;
-      background: linear-gradient(135deg, #10192e 0%, #152342 100%);
-      border: 1px solid var(--border-subtle);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-    }
-    .premium-text {
-      font-size: 13px;
-      line-height: 1.4;
-      color: #cbd5e1;
-    }
-    .premium-btn {
-      flex-shrink: 0;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 10px 16px;
-      border-radius: 12px;
-      border: none;
-      background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
-      color: #ffffff;
-      font-size: 14px;
-      font-weight: 700;
-      cursor: pointer;
-      box-shadow: 0 4px 14px var(--accent-glow);
-    }
-    .premium-btn:active { transform: scale(0.97); }
-
-    .section-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 20px 16px 12px;
-    }
-    .section-title {
-      font-size: 18px;
-      font-weight: 800;
-      color: #fff;
-    }
-    .arrow-btn {
-      width: 34px;
-      height: 34px;
-      border-radius: 10px;
-      background: var(--bg-card);
-      border: 1px solid var(--border-subtle);
-      color: var(--text-muted);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-    }
-    .cards-row {
-      display: flex;
-      gap: 12px;
-      padding: 0 16px;
-      overflow-x: auto;
-      scrollbar-width: none;
-    }
+    .hero-banner { position: relative; width: 100%; height: 185px; border-radius: 18px; overflow: hidden; border: 1px solid var(--border-subtle); cursor: pointer; background: var(--bg-card); }
+    .hero-banner img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .hero-overlay { position: absolute; inset: 0; background: linear-gradient(to top, rgba(9, 14, 26, 0.96) 5%, rgba(9, 14, 26, 0.35) 55%, transparent 100%); display: flex; flex-direction: column; justify-content: flex-end; padding: 16px; }
+    .hero-title { font-size: 20px; font-weight: 800; color: #fff; text-shadow: 0 2px 8px rgba(0,0,0,0.6); }
+    .hero-dots { display: flex; justify-content: center; align-items: center; gap: 6px; margin-top: 10px; }
+    .dot { width: 6px; height: 6px; border-radius: 99px; background: #23314d; transition: all 0.25s ease; cursor: pointer; }
+    .dot.active { width: 18px; background: var(--accent); box-shadow: 0 0 8px var(--accent-glow); }
+    .premium-box { margin: 16px 16px 0; padding: 16px; border-radius: 18px; background: linear-gradient(135deg, #10192e 0%, #152342 100%); border: 1px solid var(--border-subtle); display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .premium-text { font-size: 13px; line-height: 1.4; color: #cbd5e1; }
+    .premium-btn { flex-shrink: 0; display: inline-flex; align-items: center; gap: 6px; padding: 10px 16px; border-radius: 12px; border: none; background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%); color: #ffffff; font-size: 14px; font-weight: 700; cursor: pointer; box-shadow: 0 4px 14px var(--accent-glow); }
+    .section-head { display: flex; align-items: center; justify-content: space-between; padding: 20px 16px 12px; }
+    .section-title { font-size: 18px; font-weight: 800; color: #fff; }
+    .arrow-btn { width: 34px; height: 34px; border-radius: 10px; background: var(--bg-card); border: 1px solid var(--border-subtle); color: var(--text-muted); display: flex; align-items: center; justify-content: center; cursor: pointer; }
+    .cards-row { display: flex; gap: 12px; padding: 0 16px; overflow-x: auto; scrollbar-width: none; }
     .cards-row::-webkit-scrollbar { display: none; }
-    .manga-card {
-      flex: 0 0 118px;
-      cursor: pointer;
-    }
-    .manga-cover {
-      width: 118px;
-      height: 168px;
-      border-radius: 14px;
-      object-fit: cover;
-      border: 1px solid var(--border-subtle);
-      background: var(--bg-card);
-      display: block;
-    }
-    .manga-name {
-      margin-top: 8px;
-      font-size: 13px;
-      font-weight: 700;
-      line-height: 1.25;
-      color: var(--text-main);
-      display: -webkit-box;
-      -webkit-line-clamp: 2;
-      -webkit-box-orient: vertical;
-      overflow: hidden;
-    }
-
+    .manga-card { flex: 0 0 118px; cursor: pointer; }
+    .manga-cover { width: 118px; height: 168px; border-radius: 14px; object-fit: cover; border: 1px solid var(--border-subtle); background: var(--bg-card); display: block; }
+    .manga-name { margin-top: 8px; font-size: 13px; font-weight: 700; line-height: 1.25; color: var(--text-main); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
     .tab-view { display: none; }
     .tab-view.active { display: block; }
-    .catalog-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 12px;
-      padding: 12px 16px;
-    }
+    .catalog-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; padding: 12px 16px; }
     .catalog-grid .manga-card { flex: none; width: 100%; }
     .catalog-grid .manga-cover { width: 100%; height: 155px; }
-
-    .pay-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 12px;
-      padding: 4px 16px 16px;
-    }
-    .pay-card {
-      position: relative;
-      height: 134px;
-      border-radius: 18px;
-      border: 1px solid var(--border-subtle);
-      background: var(--bg-card);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      padding: 12px;
-      cursor: pointer;
-      transition: transform 0.15s ease;
-    }
-    .pay-card:active { transform: scale(0.97); }
-    .pay-card.boosty {
-      background: radial-gradient(circle at 50% 25%, rgba(249, 115, 22, 0.22), #0f172a 78%);
-    }
-    .pay-card.vk {
-      background: radial-gradient(circle at 50% 25%, rgba(37, 99, 235, 0.28), #0f172a 78%);
-    }
-    .pay-icon {
-      width: 40px;
-      height: 40px;
-      border-radius: 12px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      margin-bottom: 10px;
-      font-weight: 900;
-    }
-    .pay-icon.boosty-ic {
-      background: rgba(249, 115, 22, 0.14);
-      color: #f97316;
-      font-size: 26px;
-      font-style: italic;
-    }
-    .pay-icon.vk-ic {
-      background: #0077ff;
-      color: #fff;
-      font-size: 15px;
-      box-shadow: 0 4px 12px rgba(0, 119, 255, 0.35);
-    }
-    .pay-title {
-      font-size: 15px;
-      font-weight: 800;
-      color: #ffffff;
-    }
-    .pay-sub {
-      margin-top: 3px;
-      font-size: 12px;
-      color: var(--text-muted);
-    }
-
-    .info-card {
-      margin: 16px;
-      padding: 18px;
-      border-radius: 18px;
-      background: var(--bg-card);
-      border: 1px solid var(--border-subtle);
-    }
+    .pay-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; padding: 4px 16px 16px; }
+    .pay-card { height: 134px; border-radius: 18px; border: 1px solid var(--border-subtle); background: var(--bg-card); display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 12px; cursor: pointer; }
+    .pay-card.boosty { background: radial-gradient(circle at 50% 25%, rgba(249, 115, 22, 0.22), #0f172a 78%); }
+    .pay-card.vk { background: radial-gradient(circle at 50% 25%, rgba(37, 99, 235, 0.28), #0f172a 78%); }
+    .pay-icon { width: 40px; height: 40px; border-radius: 12px; display: flex; align-items: center; justify-content: center; margin-bottom: 10px; font-weight: 900; }
+    .pay-icon.boosty-ic { background: rgba(249, 115, 22, 0.14); color: #f97316; font-size: 26px; font-style: italic; }
+    .pay-icon.vk-ic { background: #0077ff; color: #fff; font-size: 15px; }
+    .pay-title { font-size: 15px; font-weight: 800; color: #ffffff; }
+    .pay-sub { margin-top: 3px; font-size: 12px; color: var(--text-muted); }
+    .info-card { margin: 16px; padding: 18px; border-radius: 18px; background: var(--bg-card); border: 1px solid var(--border-subtle); }
     .info-card h2 { font-size: 17px; margin-bottom: 6px; }
     .info-card p { font-size: 13px; color: var(--text-muted); line-height: 1.5; }
-
-    .bottom-nav {
-      position: fixed;
-      left: 14px;
-      right: 14px;
-      bottom: 14px;
-      z-index: 50;
-      height: 64px;
-      border-radius: 22px;
-      background: rgba(13, 21, 38, 0.85);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      border: 1px solid rgba(110, 155, 255, 0.16);
-      display: flex;
-      justify-content: space-around;
-      align-items: center;
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.55);
-    }
-    .nav-item {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 4px;
-      color: var(--text-muted);
-      font-size: 11px;
-      font-weight: 600;
-      cursor: pointer;
-      padding: 6px 12px;
-      border-radius: 14px;
-    }
+    .bottom-nav { position: fixed; left: 14px; right: 14px; bottom: 14px; z-index: 50; height: 64px; border-radius: 22px; background: rgba(13, 21, 38, 0.85); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border: 1px solid rgba(110, 155, 255, 0.16); display: flex; justify-content: space-around; align-items: center; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.55); }
+    .nav-item { display: flex; flex-direction: column; align-items: center; gap: 4px; color: var(--text-muted); font-size: 11px; font-weight: 600; cursor: pointer; padding: 6px 12px; border-radius: 14px; }
     .nav-item.active { color: var(--accent); }
-    .nav-icon-wrap {
-      width: 32px;
-      height: 26px;
-      border-radius: 9px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 16px;
-    }
-    .nav-item.active .nav-icon-wrap {
-      background: rgba(59, 130, 246, 0.18);
-    }
-
-    #readerScreen {
-      display: none;
-      position: fixed;
-      inset: 0;
-      z-index: 100;
-      background: #060911;
-      overflow-y: auto;
-      flex-direction: column;
-    }
-    .reader-top {
-      position: sticky;
-      top: 0;
-      z-index: 10;
-      background: rgba(9, 14, 26, 0.92);
-      backdrop-filter: blur(10px);
-      padding: 14px 16px;
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      border-bottom: 1px solid var(--border-subtle);
-    }
-    .back-btn {
-      background: none;
-      border: none;
-      color: var(--accent);
-      font-size: 15px;
-      font-weight: 700;
-      cursor: pointer;
-    }
+    .nav-icon-wrap { width: 32px; height: 26px; border-radius: 9px; display: flex; align-items: center; justify-content: center; font-size: 16px; }
+    .nav-item.active .nav-icon-wrap { background: rgba(59, 130, 246, 0.18); }
+    #readerScreen { display: none; position: fixed; inset: 0; z-index: 100; background: #060911; overflow-y: auto; flex-direction: column; }
+    .reader-top { position: sticky; top: 0; z-index: 10; background: rgba(9, 14, 26, 0.92); backdrop-filter: blur(10px); padding: 14px 16px; display: flex; align-items: center; gap: 12px; border-bottom: 1px solid var(--border-subtle); }
+    .back-btn { background: none; border: none; color: var(--accent); font-size: 15px; font-weight: 700; cursor: pointer; }
     .reader-title { font-size: 15px; font-weight: 700; color: #fff; }
-    .reader-pages img {
-      width: 100%;
-      max-width: 720px;
-      display: block;
-      margin: 0 auto;
-    }
+    .reader-pages img { width: 100%; max-width: 720px; display: block; margin: 0 auto; }
   </style>
 </head>
 <body>
-
   <div class="brand-header">
     <img id="brandLogo" class="brand-logo" alt="logo" />
     <div>
@@ -387,8 +103,207 @@
 
     <div class="premium-box">
       <div class="premium-text">Premium открывает закрытые главы и коллекции команды.</div>
-      <button class="premium-btn" onclick="switchTab('premium')">
-        <span>✦</span> Premium
+      <button class="premium-btn" onclick="switchTab('premium')"><span>✦</span> Premium</button>
+    </div>
+
+    <div class="section-head">
+      <div class="section-title">Продолжить чтение</div>
+      <button class="arrow-btn" onclick="switchTab('catalog')">↗</button>
+    </div>
+    <div class="cards-row" id="continueRow"></div>
+  </div>
+
+  <div id="tab-catalog" class="tab-view">
+    <div class="section-head" style="padding-top: 8px;"><div class="section-title">Все тайтлы</div></div>
+    <div class="catalog-grid" id="catalogGrid"></div>
+  </div>
+
+  <div id="tab-premium" class="tab-view">
+    <div class="section-head" style="padding-top: 8px;"><div class="section-title">Способы активации</div></div>
+    <div class="pay-grid">
+      <div class="pay-card boosty" onclick="handlePay('boosty')">
+        <div class="pay-icon boosty-ic">b</div>
+        <div class="pay-title">Boosty</div>
+        <div class="pay-sub">Подписка по карте</div>
+      </div>
+      <div class="pay-card vk" onclick="handlePay('vk')">
+        <div class="pay-icon vk-ic">VK</div>
+        <div class="pay-title">VK Donut</div>
+        <div class="pay-sub">Нужна привязка</div>
+      </div>
+    </div>
+    <div class="info-card">
+      <h2>Что даёт подписка</h2>
+      <p>Ранний доступ ко всем новым главам команды, закрытым экстрам и чтению без ожидания.</p>
+    </div>
+  </div>
+
+  <div id="tab-account" class="tab-view">
+    <div class="info-card">
+      <h2 id="userName">Читатель</h2>
+      <p id="userStatus">Статус: Базовый доступ</p>
+    </div>
+  </div>
+
+  <nav class="bottom-nav">
+    <div class="nav-item active" data-tab="home" onclick="switchTab('home')"><div class="nav-icon-wrap">⌂</div><span>Главная</span></div>
+    <div class="nav-item" data-tab="catalog" onclick="switchTab('catalog')"><div class="nav-icon-wrap">▤</div><span>Каталог</span></div>
+    <div class="nav-item" data-tab="premium" onclick="switchTab('premium')"><div class="nav-icon-wrap">✦</div><span>Premium</span></div>
+    <div class="nav-item" data-tab="account" onclick="switchTab('account')"><div class="nav-icon-wrap">☺</div><span>Аккаунт</span></div>
+  </nav>
+
+  <div id="readerScreen">
+    <div class="reader-top">
+      <button class="back-btn" onclick="closeReader()">← Назад</button>
+      <div class="reader-title" id="readerTitle">Глава</div>
+    </div>
+    <div class="reader-pages" id="readerPages"></div>
+  </div>
+
+  <script>
+    function makeArt(title, c1, c2, w, h) {
+      var canvas = document.createElement('canvas');
+      canvas.width = w; canvas.height = h;
+      var ctx = canvas.getContext('2d');
+      var grad = ctx.createLinearGradient(0, 0, w, h);
+      grad.addColorStop(0, c1); grad.addColorStop(1, c2);
+      ctx.fillStyle = grad; ctx.fillRect(0, 0, w, h);
+      ctx.fillStyle = 'rgba(255,255,255,0.85)';
+      ctx.font = 'bold ' + Math.round(w / 14) + 'px sans-serif';
+      ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      ctx.fillText(title, w / 2, h / 2);
+      return canvas.toDataURL('image/png');
+    }
+
+    const CONFIG = {
+      teamName: "BLUE VAULT TEAM",
+      appName: "Vault",
+      logo: makeArt("BV", "#1d4ed8", "#0f172a", 120, 120),
+      payLinks: { boosty: "", vk: "" },
+      banners: [
+        { title: "Баллада о войне", chapterId: "dl_Za4Lf7s3", image: makeArt("БАЛЛАДА О ВОЙНЕ", "#1e3a8a", "#0f172a", 800, 400) },
+        { title: "Дитя дурных кровей", chapterId: "ch_94", image: makeArt("ДИТЯ ДУРНЫХ КРОВЕЙ", "#312e81", "#090e1a", 800, 400) }
+      ],
+      titles: [
+        { title: "Баллада о войне", chapterId: "dl_Za4Lf7s3", cover: makeArt("Баллада", "#1e40af", "#0f172a", 300, 440) },
+        { title: "Дитя дурных кровей", chapterId: "ch_94", cover: makeArt("Дитя кровей", "#1d4ed8", "#172554", 300, 440) },
+        { title: "Месть гончей железной...", chapterId: "dl_Za4Lf7s3", cover: makeArt("Месть гончей", "#2563eb", "#090e1a", 300, 440) }
+      ]
+    };
+
+    const chapters = {
+      "dl_Za4Lf7s3": {
+        title: "Баллада о войне — Глава 96",
+        pages: [
+          makeArt("Глава 96 — Страница 1", "#1e293b", "#0f172a", 720, 1050),
+          makeArt("Глава 96 — Страница 2", "#1e3a8a", "#0f172a", 720, 1050),
+          makeArt("Глава 96 — Страница 3", "#172554", "#090e1a", 720, 1050)
+        ]
+      },
+      "ch_94": {
+        title: "Дитя дурных кровей — Глава 94",
+        pages: [
+          makeArt("Глава 94 — Страница 1", "#1e3a8a", "#090e1a", 720, 1050),
+          makeArt("Глава 94 — Страница 2", "#1e293b", "#090e1a", 720, 1050)
+        ]
+      }
+    };
+
+    document.getElementById("brandLogo").src = CONFIG.logo;
+    document.getElementById("brandSub").textContent = CONFIG.teamName;
+    document.getElementById("brandTitle").textContent = CONFIG.appName;
+
+    let currentBanner = 0;
+    const heroImg = document.getElementById("heroImg");
+    const heroTitle = document.getElementById("heroTitle");
+    const heroDots = document.getElementById("heroDots");
+    const heroBanner = document.getElementById("heroBanner");
+
+    function renderBanner(idx) {
+      currentBanner = idx;
+      const b = CONFIG.banners[idx];
+      heroImg.src = b.image;
+      heroTitle.textContent = b.title;
+      heroBanner.onclick = () => openChapter(b.chapterId);
+      heroDots.innerHTML = "";
+      CONFIG.banners.forEach((_, i) => {
+        const dot = document.createElement("div");
+        dot.className = "dot" + (i === idx ? " active" : "");
+        dot.onclick = (e) => { e.stopPropagation(); renderBanner(i); };
+        heroDots.appendChild(dot);
+      });
+    }
+    renderBanner(0);
+    setInterval(() => renderBanner((currentBanner + 1) % CONFIG.banners.length), 5000);
+
+    function createCardHTML(item) {
+      const div = document.createElement("div");
+      div.className = "manga-card";
+      const img = document.createElement("img");
+      img.className = "manga-cover"; img.src = item.cover; img.alt = item.title;
+      const name = document.createElement("div");
+      name.className = "manga-name"; name.textContent = item.title;
+      div.appendChild(img); div.appendChild(name);
+      div.onclick = () => openChapter(item.chapterId);
+      return div;
+    }
+
+    const continueRow = document.getElementById("continueRow");
+    const catalogGrid = document.getElementById("catalogGrid");
+    CONFIG.titles.forEach(item => {
+      continueRow.appendChild(createCardHTML(item));
+      catalogGrid.appendChild(createCardHTML(item));
+    });
+
+    function switchTab(tabName) {
+      document.querySelectorAll(".tab-view").forEach(el => el.classList.remove("active"));
+      document.getElementById("tab-" + tabName).classList.add("active");
+      document.querySelectorAll(".nav-item").forEach(el => el.classList.toggle("active", el.dataset.tab === tabName));
+    }
+
+    function handlePay(method) {
+      const url = CONFIG.payLinks[method];
+      const tg = window.Telegram && window.Telegram.WebApp;
+      if (url && tg && tg.openLink) tg.openLink(url);
+      else if (url) window.open(url, "_blank");
+      else alert("Выбран способ: " + (method === "boosty" ? "Boosty" : "VK Donut") + ".\nУкажите ссылку в CONFIG.payLinks.");
+    }
+
+    const readerScreen = document.getElementById("readerScreen");
+    const readerTitle = document.getElementById("readerTitle");
+    const readerPages = document.getElementById("readerPages");
+
+    function openChapter(id) {
+      const ch = chapters[id];
+      if (!ch) return;
+      readerTitle.textContent = ch.title;
+      readerPages.innerHTML = "";
+      ch.pages.forEach(src => {
+        const img = document.createElement("img");
+        img.src = src; img.loading = "lazy";
+        readerPages.appendChild(img);
+      });
+      readerScreen.style.display = "flex";
+      readerScreen.scrollTop = 0;
+    }
+
+    function closeReader() { readerScreen.style.display = "none"; }
+
+    window.addEventListener("load", function() {
+      const tg = window.Telegram && window.Telegram.WebApp;
+      if (tg) {
+        tg.ready(); tg.expand();
+        if (tg.setHeaderColor) tg.setHeaderColor("#090e1a");
+        if (tg.setBackgroundColor) tg.setBackgroundColor("#090e1a");
+        const user = tg.initDataUnsafe && tg.initDataUnsafe.user;
+        if (user && user.first_name) document.getElementById("userName").textContent = user.first_name;
+        const startParam = tg.initDataUnsafe && tg.initDataUnsafe.start_param;
+        if (startParam && chapters[startParam]) openChapter(startParam);
+      }
+    });
+  </script>
+</body>
+</html>
 
 
 
