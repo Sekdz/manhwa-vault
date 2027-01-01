@@ -15,13 +15,7 @@
       --text-muted: #8b9bb4;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background-color: var(--bg-main);
-      color: var(--text-main);
-      padding-bottom: 95px;
-      overflow-x: hidden;
-    }
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background-color: var(--bg-main); color: var(--text-main); padding-bottom: 95px; overflow-x: hidden; }
     .brand-header { display: flex; align-items: center; gap: 12px; padding: 16px 16px 12px; }
     .brand-logo { width: 40px; height: 40px; border-radius: 12px; object-fit: cover; border: 1px solid var(--border-subtle); background: var(--bg-card); }
     .brand-sub { font-size: 15px; font-weight: 800; letter-spacing: 0.8px; text-transform: uppercase; color: #ffffff; }
@@ -71,7 +65,6 @@
     .nav-item.active { color: var(--accent); }
     .nav-icon-wrap { width: 32px; height: 26px; border-radius: 9px; display: flex; align-items: center; justify-content: center; font-size: 16px; }
     .nav-item.active .nav-icon-wrap { background: rgba(59, 130, 246, 0.18); }
-
     .overlay-screen { display: none; position: fixed; inset: 0; z-index: 90; background: var(--bg-main); overflow-y: auto; flex-direction: column; padding-bottom: 30px; }
     #readerScreen { z-index: 100; background: #060911; padding-bottom: 40px; }
     .top-bar { position: sticky; top: 0; z-index: 10; background: rgba(9, 14, 26, 0.92); backdrop-filter: blur(10px); padding: 14px 16px; display: flex; align-items: center; gap: 12px; border-bottom: 1px solid var(--border-subtle); }
@@ -88,238 +81,383 @@
     .chapter-tag { font-size: 11px; font-weight: 700; padding: 4px 8px; border-radius: 8px; background: rgba(59, 130, 246, 0.16); color: var(--accent); }
     .chapter-tag.vip { background: rgba(249, 115, 22, 0.18); color: #fb923c; }
     .reader-pages img { width: 100%; max-width: 720px; display: block; margin: 0 auto; }
-
-    /* Блок действий и комментариев внизу читалки */
     .reader-controls { max-width: 720px; margin: 24px auto 0; padding: 0 16px; width: 100%; }
     .top-actions-row { display: flex; justify-content: flex-end; align-items: center; gap: 12px; margin-bottom: 14px; }
     .circle-btn { width: 46px; height: 46px; border-radius: 50%; background: var(--bg-card); border: 1px solid var(--border-subtle); color: var(--text-main); font-size: 18px; display: flex; align-items: center; justify-content: center; cursor: pointer; }
     .circle-btn.liked { color: #3b82f6; border-color: var(--accent); background: rgba(59, 130, 246, 0.15); }
     .pills-row { display: flex; gap: 10px; margin-bottom: 24px; }
-  <script src="data.js"></script>
-  <script>
-    (function() {
-      var tgScript = document.createElement('script');
-      tgScript.src = 'https://' + 'telegram.org/js/telegram-web-app.js';
-      document.head.appendChild(tgScript);
-    })();
+    .pill-btn { flex: 1; height: 48px; border-radius: 24px; background: var(--bg-card); border: 1px solid var(--border-subtle); color: #fff; font-size: 14px; font-weight: 700; display: flex; align-items: center; justify-content: center; gap: 8px; cursor: pointer; }
+    .pill-btn.liked { border-color: var(--accent); background: rgba(59, 130, 246, 0.15); color: #60a5fa; }
+    .nav-pill { flex: 1; height: 48px; border-radius: 24px; background: var(--bg-card); border: 1px solid var(--border-subtle); display: flex; align-items: center; justify-content: space-between; padding: 0 14px; font-size: 14px; font-weight: 700; }
+    .nav-pill button { background: none; border: none; color: #fff; font-size: 16px; font-weight: 700; padding: 6px 10px; cursor: pointer; }
+    .nav-pill button:disabled { opacity: 0.3; cursor: default; }
+    .comments-head { font-size: 17px; font-weight: 800; margin-bottom: 12px; display: flex; align-items: center; gap: 8px; }
+    .comment-box { width: 100%; min-height: 84px; background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 16px; padding: 12px 14px; color: #fff; font-family: inherit; font-size: 14px; outline: none; resize: none; }
+    .send-row { display: flex; justify-content: flex-end; margin-top: 10px; margin-bottom: 18px; }
+    .comment-item { background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 14px; padding: 12px 14px; margin-bottom: 10px; }
+    .comment-author { font-size: 13px; font-weight: 700; color: #60a5fa; margin-bottom: 4px; }
+    .comment-text { font-size: 13px; color: var(--text-main); line-height: 1.4; }
+  </style>
+</head>
+<body>
+  <div class="brand-header">
+    <img id="brandLogo" class="brand-logo" alt="logo" />
+    <div><div class="brand-sub" id="brandSub">SEKDZ TEAM</div></div>
+  </div>
 
-    function s3Pages(folder, count, ext) {
-      var arr = [];
-      for (var i = 1; i <= count; i++) {
-        var num = i < 10 ? "0" + i : "" + i;
-        arr.push(S3_BASE + folder + num + "." + (ext || "png"));
-      }
-      return arr;
-    }
+  <div id="tab-home" class="tab-view active">
+    <div class="hero-wrap">
+      <div class="hero-banner" id="heroBanner">
+        <img id="heroImg" alt="banner" />
+        <div class="hero-overlay"><div class="hero-title" id="heroTitle">Загрузка...</div></div>
+      </div>
+      <div class="hero-dots" id="heroDots"></div>
+    </div>
+    <div class="premium-box">
+      <div class="premium-text">Premium открывает закрытые главы и коллекции команды.</div>
+      <button class="premium-btn" id="openPremBtn"><span>✦</span> Premium</button>
+    </div>
+    <div class="section-head">
+      <div class="section-title">Продолжить чтение</div>
+      <button class="arrow-btn" id="openCatBtn">↗</button>
+    </div>
+    <div class="cards-row" id="continueRow"></div>
+  </div>
 
-    const chapterMap = {};
-    APP_DATA.titles.forEach(function(t) {
-      t.chapters.forEach(function(ch, index) {
-        ch.titleObj = t;
-        ch.index = index;
-        ch.prevChapter = t.chapters[index - 1] || null;
-        ch.nextChapter = t.chapters[index + 1] || null;
-        chapterMap[ch.id] = ch;
-      });
-    });
+  <div id="tab-catalog" class="tab-view">
+    <div class="section-head" style="padding-top: 8px;"><div class="section-title">Все тайтлы</div></div>
+    <div class="search-wrap"><input type="text" id="searchInput" class="search-input" placeholder="Поиск по названию проекта..." /></div>
+    <div class="catalog-grid" id="catalogGrid"></div>
+  </div>
 
-    let currentUserName = "Читатель";
-    let isVip = localStorage.getItem("sekdz_vip") === "1";
-    function updateVipUI() {
-      document.getElementById("userStatus").textContent = isVip ? "Статус: Premium активен ✦" : "Статус: Базовый доступ";
-    }
-    updateVipUI();
+  <div id="tab-premium" class="tab-view">
+    <div class="section-head" style="padding-top: 8px;"><div class="section-title">Способы активации</div></div>
+    <div class="pay-grid">
+      <div class="pay-card boosty" id="payBoosty">
+        <div class="pay-icon boosty-ic">b</div>
+        <div class="pay-title">Boosty</div>
+        <div class="pay-sub">Подписка по карте</div>
+      </div>
+      <div class="pay-card vk" id="payVk">
+        <div class="pay-icon vk-ic">VK</div>
+        <div class="pay-title">VK Donut</div>
+        <div class="pay-sub">Подписка ВКонтакте</div>
+      </div>
+    </div>
+    <div class="info-card">
+      <h2>Активация по коду для донов</h2>
+      <p>Введите секретный код из закрытого поста на Boosty или VK Donut, чтобы открыть ранние главы.</p>
+      <div class="code-row">
+        <input type="text" id="vipInput" class="code-input" placeholder="Введите код..." />
+        <button class="premium-btn" id="vipActivateBtn">Активировать</button>
+      </div>
+    </div>
+  </div>
 
-    document.getElementById("brandLogo").src = APP_DATA.logo;
-    document.getElementById("brandSub").textContent = APP_DATA.teamName;
+  <div id="tab-account" class="tab-view">
+    <div class="info-card">
+      <h2 id="userName">Читатель</h2>
+      <p id="userStatus">Статус: Базовый доступ</p>
+    </div>
+  </div>
 
-    let currentBanner = 0;
-    const heroImg = document.getElementById("heroImg");
-    const heroTitle = document.getElementById("heroTitle");
-    const heroDots = document.getElementById("heroDots");
-    const heroBanner = document.getElementById("heroBanner");
+  <nav class="bottom-nav">
+    <div class="nav-item active" data-tab="home"><div class="nav-icon-wrap">⌂</div><span>Главная</span></div>
+    <div class="nav-item" data-tab="catalog"><div class="nav-icon-wrap">▤</div><span>Каталог</span></div>
+    <div class="nav-item" data-tab="premium"><div class="nav-icon-wrap">✦</div><span>Premium</span></div>
+    <div class="nav-item" data-tab="account"><div class="nav-icon-wrap">☺</div><span>Аккаунт</span></div>
+  </nav>
 
-    function renderBanner(idx) {
-      currentBanner = idx;
-      const t = APP_DATA.titles[idx];
-      heroImg.src = t.banner || t.cover;
-      heroTitle.textContent = t.title;
-      heroBanner.onclick = function() { openTitle(t.id); };
-      heroDots.innerHTML = "";
-      APP_DATA.titles.forEach(function(_, i) {
-        const dot = document.createElement("div");
-        dot.className = "dot" + (i === idx ? " active" : "");
-        dot.onclick = function(e) { e.stopPropagation(); renderBanner(i); };
-        heroDots.appendChild(dot);
-      });
-    }
-    renderBanner(0);
-    if (APP_DATA.titles.length > 1) {
-      setInterval(function() { renderBanner((currentBanner + 1) % APP_DATA.titles.length); }, 5000);
-    }
+  <div id="titleScreen" class="overlay-screen">
+    <div class="top-bar">
+      <button class="back-btn" id="closeTitleBtn">← Назад</button>
+      <div class="top-title" id="titleScreenHeader">Тайтл</div>
+    </div>
+    <div class="title-hero">
+      <img id="titleCover" alt="cover" />
+      <div class="title-meta">
+        <h1 id="titleName">Название</h1>
+        <p id="titleDesc">Описание тайтла</p>
+      </div>
+    </div>
+    <div class="section-head" style="padding-top: 6px;">
+      <div class="section-title">Главы</div>
+      <button class="sort-btn" id="sortChaptersBtn">↑ Сначала старые</button>
+    </div>
+    <div id="titleChaptersList"></div>
+  </div>
 
-    function createCard(t) {
-      const div = document.createElement("div");
-      div.className = "manga-card";
-      const img = document.createElement("img");
-      img.className = "manga-cover"; img.src = t.cover; img.alt = t.title;
-      const name = document.createElement("div");
-      name.className = "manga-name"; name.textContent = t.title;
-      div.appendChild(img); div.appendChild(name);
-      div.onclick = function() { openTitle(t.id); };
-      return div;
-    }
+  <div id="readerScreen" class="overlay-screen">
+    <div class="top-bar">
+      <button class="back-btn" id="closeReaderBtn">← Назад</button>
+      <div class="top-title" id="readerTitle">Глава</div>
+    </div>
+    <div class="reader-pages" id="readerPages"></div>
+    <div class="reader-controls">
+      <div class="top-actions-row">
+        <button class="circle-btn" id="circleLikeBtn">♡</button>
+        <button class="circle-btn" id="scrollTopBtn">↑</button>
+      </div>
+      <div class="pills-row">
+        <button class="pill-btn" id="thanksPillBtn">♡ Спасибо (<span id="thanksCount">0</span>)</button>
+        <div class="nav-pill">
+          <button id="prevChBtn">‹</button>
+          <span id="chCounterLabel">1 / 1</span>
+          <button id="nextChBtn">›</button>
+        </div>
+      </div>
+      <div class="comments-head">💬 Комментарии</div>
+      <textarea id="commentInput" class="comment-box" placeholder="Комментарий к главе..."></textarea>
+      <div class="send-row"><button class="premium-btn" id="sendCommentBtn">Отправить</button></div>
+      <div id="commentsList"></div>
+    </div>
+  </div>
+(function() {
+  var tgScript = document.createElement('script');
+  tgScript.src = 'https://' + 'telegram.org/js/telegram-web-app.js';
+  document.head.appendChild(tgScript);
+})();
 
-    const continueRow = document.getElementById("continueRow");
-    const catalogGrid = document.getElementById("catalogGrid");
-    function renderCatalogGrid(filter) {
-      catalogGrid.innerHTML = "";
-      const q = (filter || "").toLowerCase().trim();
-      APP_DATA.titles.forEach(function(t) {
-        if (!q || t.title.toLowerCase().includes(q)) {
-          catalogGrid.appendChild(createCard(t));
-        }
-      });
-    }
-    APP_DATA.titles.forEach(function(t) { continueRow.appendChild(createCard(t)); });
-    renderCatalogGrid("");
-    document.getElementById("searchInput").oninput = function(e) { renderCatalogGrid(e.target.value); };
+function s3Pages(folder, count, ext) {
+  var arr = new Array();
+  for (var i = 1; i <= count; i++) {
+    var num = i < 10 ? "0" + i : "" + i;
+    arr.push(S3_BASE + folder + num + "." + (ext || "png"));
+  }
+  return arr;
+}
 
-    function switchTab(tabName) {
-      document.querySelectorAll(".tab-view").forEach(function(el) { el.classList.remove("active"); });
-      document.getElementById("tab-" + tabName).classList.add("active");
-      document.querySelectorAll(".nav-item").forEach(function(el) { el.classList.toggle("active", el.dataset.tab === tabName); });
-    }
-    document.querySelectorAll(".nav-item").forEach(function(item) { item.onclick = function() { switchTab(item.dataset.tab); }; });
-    document.getElementById("openPremBtn").onclick = function() { switchTab("premium"); };
-    document.getElementById("openCatBtn").onclick = function() { switchTab("catalog"); };
+const chapterMap = {};
+APP_DATA.titles.forEach(function(t) {
+  t.chapters.forEach(function(ch, index) {
+    ch.titleObj = t;
+    ch.index = index;
+    ch.prevChapter = t.chapters[index - 1] || null;
+    ch.nextChapter = t.chapters[index + 1] || null;
+    chapterMap[ch.id] = ch;
+  });
+});
 
-    function handlePay(method) {
-      const url = APP_DATA.payLinks[method];
-      const tg = window.Telegram && window.Telegram.WebApp;
-      if (url && tg && tg.openLink) tg.openLink(url);
-      else if (url) window.open(url, "_blank");
-      else alert("Укажите ссылку на ваш Boosty в APP_DATA.payLinks.boosty в файле data.js.");
-    }
-    document.getElementById("payBoosty").onclick = function() { handlePay("boosty"); };
-    document.getElementById("payVk").onclick = function() { handlePay("vk"); };
+let currentUserName = "Читатель";
+let isVip = localStorage.getItem("sekdz_vip") === "1";
+function updateVipUI() {
+  document.getElementById("userStatus").textContent = isVip ? "Статус: Premium активен ✦" : "Статус: Базовый доступ";
+}
+updateVipUI();
 
-    document.getElementById("vipActivateBtn").onclick = function() {
-      const val = document.getElementById("vipInput").value.trim().toUpperCase();
-      if (val === APP_DATA.vipCode.toUpperCase()) {
-        isVip = true; localStorage.setItem("sekdz_vip", "1"); updateVipUI();
-        alert("Premium успешно активирован! Все закрытые главы открыты.");
-      } else {
-        alert("Неверный код. Актуальный код можно найти в закрытом посте на Boosty или VK Donut.");
-      }
-    };
+document.getElementById("brandLogo").src = APP_DATA.logo;
+document.getElementById("brandSub").textContent = APP_DATA.teamName;
 
-    // Экран тайтла + сортировка
-    const titleScreen = document.getElementById("titleScreen");
-    let sortOldestFirst = true;
-    let openedTitle = null;
+let currentBanner = 0;
+const heroImg = document.getElementById("heroImg");
+const heroTitle = document.getElementById("heroTitle");
+const heroDots = document.getElementById("heroDots");
+const heroBanner = document.getElementById("heroBanner");
 
-    function renderChaptersList() {
-      if (!openedTitle) return;
-      const list = document.getElementById("titleChaptersList");
-      list.innerHTML = "";
-      const arr = sortOldestFirst ? openedTitle.chapters.slice() : openedTitle.chapters.slice().reverse();
-      arr.forEach(function(ch) {
-        const row = document.createElement("div");
-        row.className = "chapter-item";
-        const viewsCount = (ch.views || 0) + (localStorage.getItem("view_" + ch.id) ? 1 : 0);
-        const tag = ch.vip ? '<span class="chapter-tag vip">Premium 🔒</span>' : '<span class="chapter-tag">Читать</span>';
-        row.innerHTML = '<div class="chapter-name">' + ch.name + '</div><div class="chapter-right"><span class="chapter-views">👁 ' + viewsCount + '</span>' + tag + '</div>';
-        row.onclick = function() { openChapter(ch.id); };
-        list.appendChild(row);
-      });
-    }
+function renderBanner(idx) {
+  currentBanner = idx;
+  const t = APP_DATA.titles[idx];
+  heroImg.src = t.banner || t.cover;
+  heroTitle.textContent = t.title;
+  heroBanner.onclick = function() { openTitle(t.id); };
+  heroDots.innerHTML = "";
+  APP_DATA.titles.forEach(function(_, i) {
+    const dot = document.createElement("div");
+    dot.className = "dot" + (i === idx ? " active" : "");
+    dot.onclick = function(e) { e.stopPropagation(); renderBanner(i); };
+    heroDots.appendChild(dot);
+  });
+}
+renderBanner(0);
+if (APP_DATA.titles.length > 1) {
+  setInterval(function() { renderBanner((currentBanner + 1) % APP_DATA.titles.length); }, 5000);
+}
 
-    document.getElementById("sortChaptersBtn").onclick = function() {
-      sortOldestFirst = !sortOldestFirst;
-      this.textContent = sortOldestFirst ? "↑ Сначала старые" : "↓ Сначала новые";
-      renderChaptersList();
-    };
+function createCard(t) {
+  const div = document.createElement("div");
+  div.className = "manga-card";
+  const img = document.createElement("img");
+  img.className = "manga-cover"; img.src = t.cover; img.alt = t.title;
+  const name = document.createElement("div");
+  name.className = "manga-name"; name.textContent = t.title;
+  div.appendChild(img); div.appendChild(name);
+  div.onclick = function() { openTitle(t.id); };
+  return div;
+}
 
-    function openTitle(titleId) {
-      const t = APP_DATA.titles.find(function(x) { return x.id === titleId; });
-      if (!t) return;
-      openedTitle = t;
-      document.getElementById("titleScreenHeader").textContent = t.title;
-      document.getElementById("titleCover").src = t.cover;
-      document.getElementById("titleName").textContent = t.title;
-      document.getElementById("titleDesc").textContent = t.desc || "";
-      renderChaptersList();
-      titleScreen.style.display = "flex";
-      titleScreen.scrollTop = 0;
-    }
-    document.getElementById("closeTitleBtn").onclick = function() { titleScreen.style.display = "none"; };
+const continueRow = document.getElementById("continueRow");
+const catalogGrid = document.getElementById("catalogGrid");
+function renderCatalogGrid(filter) {
+  catalogGrid.innerHTML = "";
+  const q = (filter || "").toLowerCase().trim();
+  APP_DATA.titles.forEach(function(t) {
+    if (!q || t.title.toLowerCase().includes(q)) catalogGrid.appendChild(createCard(t));
+  });
+}
+APP_DATA.titles.forEach(function(t) { continueRow.appendChild(createCard(t)); });
+renderCatalogGrid("");
+document.getElementById("searchInput").oninput = function(e) { renderCatalogGrid(e.target.value); };
 
-    // Читалка + Спасибо + Комментарии
-    const readerScreen = document.getElementById("readerScreen");
-    let activeChapter = null;
+function switchTab(tabName) {
+  document.querySelectorAll(".tab-view").forEach(function(el) { el.classList.remove("active"); });
+  document.getElementById("tab-" + tabName).classList.add("active");
+  document.querySelectorAll(".nav-item").forEach(function(el) { el.classList.toggle("active", el.dataset.tab === tabName); });
+}
+document.querySelectorAll(".nav-item").forEach(function(item) { item.onclick = function() { switchTab(item.dataset.tab); }; });
+document.getElementById("openPremBtn").onclick = function() { switchTab("premium"); };
+document.getElementById("openCatBtn").onclick = function() { switchTab("catalog"); };
 
-    function updateThanksUI() {
-      if (!activeChapter) return;
-      const isLiked = localStorage.getItem("like_" + activeChapter.id) === "1";
-      const total = (activeChapter.thanks || 0) + (isLiked ? 1 : 0);
-      document.getElementById("thanksCount").textContent = total;
-      document.getElementById("thanksPillBtn").classList.toggle("liked", isLiked);
-      document.getElementById("circleLikeBtn").classList.toggle("liked", isLiked);
-      document.getElementById("circleLikeBtn").textContent = isLiked ? "♥" : "♡";
-    }
+function handlePay(method) {
+  const url = APP_DATA.payLinks[method];
+  const tg = window.Telegram && window.Telegram.WebApp;
+  if (url && tg && tg.openLink) tg.openLink(url);
+  else if (url) window.open(url, "_blank");
+  else alert("Укажите ссылку на ваш Boosty в APP_DATA.payLinks.boosty в файле data.js.");
+}
+document.getElementById("payBoosty").onclick = function() { handlePay("boosty"); };
+document.getElementById("payVk").onclick = function() { handlePay("vk"); };
 
-    function toggleThanks() {
-      if (!activeChapter) return;
-      const key = "like_" + activeChapter.id;
-      if (localStorage.getItem(key) === "1") localStorage.removeItem(key);
-      else localStorage.setItem(key, "1");
-      updateThanksUI();
-    }
-    document.getElementById("thanksPillBtn").onclick = toggleThanks;
-    document.getElementById("circleLikeBtn").onclick = toggleThanks;
-    document.getElementById("scrollTopBtn").onclick = function() { readerScreen.scrollTo({ top: 0, behavior: "smooth" }); };
+document.getElementById("vipActivateBtn").onclick = function() {
+  const val = document.getElementById("vipInput").value.trim().toUpperCase();
+  if (val === APP_DATA.vipCode.toUpperCase()) {
+    isVip = true; localStorage.setItem("sekdz_vip", "1"); updateVipUI();
+    alert("Premium успешно активирован! Все закрытые главы открыты.");
+  } else {
+    alert("Неверный код. Актуальный код можно найти в закрытом посте на Boosty или VK Donut.");
+  }
+};
 
-    function renderComments() {
-      if (!activeChapter) return;
-      const listEl = document.getElementById("commentsList");
-      listEl.innerHTML = "";
-      const saved = JSON.parse(localStorage.getItem("comm_" + activeChapter.id) || "[]");
-      saved.forEach(function(c) {
-        const div = document.createElement("div");
-        div.className = "comment-item";
-        div.innerHTML = '<div class="comment-author">' + c.author + '</div><div class="comment-text">' + c.text + '</div>';
-        listEl.appendChild(div);
-      });
-    }
+const titleScreen = document.getElementById("titleScreen");
+let sortOldestFirst = true;
+let openedTitle = null;
 
-    document.getElementById("sendCommentBtn").onclick = function() {
-      if (!activeChapter) return;
-      const inp = document.getElementById("commentInput");
-      const txt = inp.value.trim();
-      if (!txt) return;
-      const key = "comm_" + activeChapter.id;
-      const saved = JSON.parse(localStorage.getItem(key) || "[]");
-      saved.unshift({ author: currentUserName, text: txt });
-      localStorage.setItem(key, JSON.stringify(saved));
-      inp.value = "";
-      renderComments();
-    };
+function renderChaptersList() {
+  if (!openedTitle) return;
+  const list = document.getElementById("titleChaptersList");
+  list.innerHTML = "";
+  const arr = sortOldestFirst ? openedTitle.chapters.slice() : openedTitle.chapters.slice().reverse();
+  arr.forEach(function(ch) {
+    const row = document.createElement("div");
+    row.className = "chapter-item";
+    const viewsCount = (ch.views || 0) + (localStorage.getItem("view_" + ch.id) ? 1 : 0);
+    const tag = ch.vip ? '<span class="chapter-tag vip">Premium 🔒</span>' : '<span class="chapter-tag">Читать</span>';
+    row.innerHTML = '<div class="chapter-name">' + ch.name + '</div><div class="chapter-right"><span class="chapter-views">👁 ' + viewsCount + '</span>' + tag + '</div>';
+    row.onclick = function() { openChapter(ch.id); };
+    list.appendChild(row);
+  });
+}
 
-    function openChapter(chId) {
-      const ch = chapterMap[chId];
-      if (!ch) return;
-      if (ch.vip && !isVip) {
-        readerScreen.style.display = "none"; titleScreen.style.display = "none";
-        switchTab("premium");
-        alert("Эта глава доступна только подписчикам Premium. Оформите подписку на Boosty / VK Donut или введите секретный код.");
-        return;
-      }
-      activeChapter = ch;
-      localStorage.setItem("view_" + ch.id, "1");
-      renderChaptersList();
+document.getElementById("sortChaptersBtn").onclick = function() {
+  sortOldestFirst = !sortOldestFirst;
+  this.textContent = sortOldestFirst ? "↑ Сначала старые" : "↓ Сначала новые";
+  renderChaptersList();
+};
 
-      document.getElementById("readerTitle").textContent = ch.titleObj.title + " — " + ch.name;
-      const readerPages = document.getElementById("readerPages");
-      readerPages.innerHTML = "";
+function openTitle(titleId) {
+  const t = APP_DATA.titles.find(function(x) { return x.id === titleId; });
+  if (!t) return;
+  openedTitle = t;
+  document.getElementById("titleScreenHeader").textContent = t.title;
+  document.getElementById("titleCover").src = t.cover;
+  document.getElementById("titleName").textContent = t.title;
+  document.getElementById("titleDesc").textContent = t.desc || "";
+  renderChaptersList();
+  titleScreen.style.display = "flex";
+  titleScreen.scrollTop = 0;
+}
+document.getElementById("closeTitleBtn").onclick = function() { titleScreen.style.display = "none"; };
+
+const readerScreen = document.getElementById("readerScreen");
+let activeChapter = null;
+
+function updateThanksUI() {
+  if (!activeChapter) return;
+  const isLiked = localStorage.getItem("like_" + activeChapter.id) === "1";
+  const total = (activeChapter.thanks || 0) + (isLiked ? 1 : 0);
+  document.getElementById("thanksCount").textContent = total;
+  document.getElementById("thanksPillBtn").classList.toggle("liked", isLiked);
+  document.getElementById("circleLikeBtn").classList.toggle("liked", isLiked);
+  document.getElementById("circleLikeBtn").textContent = isLiked ? "♥" : "♡";
+}
+
+function toggleThanks() {
+  if (!activeChapter) return;
+  const key = "like_" + activeChapter.id;
+  if (localStorage.getItem(key) === "1") localStorage.removeItem(key);
+  else localStorage.setItem(key, "1");
+  updateThanksUI();
+}
+document.getElementById("thanksPillBtn").onclick = toggleThanks;
+document.getElementById("circleLikeBtn").onclick = toggleThanks;
+document.getElementById("scrollTopBtn").onclick = function() { readerScreen.scrollTo({ top: 0, behavior: "smooth" }); };
+
+function renderComments() {
+  if (!activeChapter) return;
+  const listEl = document.getElementById("commentsList");
+  listEl.innerHTML = "";
+  const raw = localStorage.getItem("comm_" + activeChapter.id);
+  const saved = raw ? JSON.parse(raw) : new Array();
+  saved.forEach(function(c) {
+    const div = document.createElement("div");
+    div.className = "comment-item";
+    div.innerHTML = '<div class="comment-author">' + c.author + '</div><div class="comment-text">' + c.text + '</div>';
+    listEl.appendChild(div);
+  });
+}
+
+document.getElementById("sendCommentBtn").onclick = function() {
+  if (!activeChapter) return;
+  const inp = document.getElementById("commentInput");
+  const txt = inp.value.trim();
+  if (!txt) return;
+  const key = "comm_" + activeChapter.id;
+  const raw = localStorage.getItem(key);
+  const saved = raw ? JSON.parse(raw) : new Array();
+  saved.unshift({ author: currentUserName, text: txt });
+  localStorage.setItem(key, JSON.stringify(saved));
+  inp.value = "";
+  renderComments();
+};
+
+function openChapter(chId) {
+  const ch = chapterMap[chId];
+  if (!ch) return;
+  if (ch.vip && !isVip) {
+    readerScreen.style.display = "none"; titleScreen.style.display = "none";
+    switchTab("premium");
+    alert("Эта глава доступна только подписчикам Premium. Оформите подписку на Boosty / VK Donut или введите секретный код.");
+    return;
+  }
+  activeChapter = ch;
+  localStorage.setItem("view_" + ch.id, "1");
+  renderChaptersList();
+
+  document.getElementById("readerTitle").textContent = ch.titleObj.title + " — " + ch.name;
+  const readerPages = document.getElementById("readerPages");
+  readerPages.innerHTML = "";
+  const urls = ch.pages ? ch.pages : s3Pages(ch.folder, ch.count, ch.ext);
+  urls.forEach(function(src) {
+    const img = document.createElement("img");
+    img.src = src; img.loading = "lazy";
+    readerPages.appendChild(img);
+  });
+
+  const prevBtn = document.getElementById("prevChBtn");
+  const nextBtn = document.getElementById("nextChBtn");
+  prevBtn.disabled = !ch.prevChapter;
+  nextBtn.disabled = !ch.nextChapter;
+  prevBtn.onclick = function() { if (ch.prevChapter) openChapter(ch.prevChapter.id); };
+  nextBtn.onclick = function() { if (ch.nextChapter) openChapter(ch.nextChapter.id); };
+  document.getElementById("chCounterLabel").textContent = (ch.index + 1) + " / " + ch.titleObj.chapters.length;
+
+  updateThanksUI();
+  renderComments();
+  readerScreen.style.display = "flex";
+  readerScreen.scrollTop = 0;
+}
+
+document.getElementById("closeReaderBtn").onclick = function() { readerScreen.style.display = "none"; };
+
+window.addEventListener("load", function() {
+
 
