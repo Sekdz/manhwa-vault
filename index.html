@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Библиотека</title>
+  <script>
+    (function() {
+      var s = document.createElement('script');
+      s.src = 'https://' + 'telegram.org/js/telegram-web-app.js';
+      document.head.appendChild(s);
+    })();
+  </script>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--tg-theme-bg-color, #121212);
+      color: var(--tg-theme-text-color, #ffffff);
+      padding-bottom: 30px;
+    }
+    .header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: var(--tg-theme-secondary-bg-color, #1e1e1e);
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+    .back-btn {
+      background: none;
+      border: none;
+      color: var(--tg-theme-link-color, #6ab3f3);
+      font-size: 16px;
+      cursor: pointer;
+      display: none;
+    }
+    .title { font-size: 17px; font-weight: 600; }
+    .container { padding: 16px; }
+    
+    .card {
+      background: var(--tg-theme-secondary-bg-color, #1e1e1e);
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      cursor: pointer;
+    }
+    .card h3 { font-size: 16px; margin-bottom: 4px; }
+    .card p { font-size: 13px; color: var(--tg-theme-hint-color, #999); }
+    .badge {
+      background: var(--tg-theme-button-color, #3390ec);
+      color: var(--tg-theme-button-text-color, #fff);
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 500;
+    }
+
+    #reader { display: none; flex-direction: column; align-items: center; }
+    #reader img {
+      width: 100%;
+      max-width: 720px;
+      display: block;
+      margin: 0 auto;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="header">
+    <button class="back-btn" id="backBtn" onclick="showCatalog()">← Назад</button>
+    <div class="title" id="headerTitle">Библиотека</div>
+  </div>
+
+  <div class="container" id="catalog"></div>
+  <div id="reader"></div>
+
+  <script>
+    // Генератор тестовых страниц через Canvas (вообще не использует ссылки)
+    function makeTestPage(text, bgColor) {
+      var canvas = document.createElement('canvas');
+      canvas.width = 720;
+      canvas.height = 1000;
+      var ctx = canvas.getContext('2d');
+      ctx.fillStyle = bgColor;
+      ctx.fillRect(0, 0, 720, 1000);
+      ctx.fillStyle = '#ffffff';
+      ctx.font = 'bold 36px sans-serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(text, 360, 500);
+      return canvas.toDataURL('image/png');
+    }
+
+    const chapters = {
+      "dl_Za4Lf7s3": {
+        title: "Тайтл 1 — Глава 96",
+        subtitle: "Тестовая глава по прямой ссылке",
+        pages: [
+          makeTestPage("Глава 96 — Страница 1", "#2b2d42"),
+          makeTestPage("Глава 96 — Страница 2", "#3a3d5c"),
+          makeTestPage("Глава 96 — Страница 3", "#4a4e75")
+        ]
+      },
+      "ch_94": {
+        title: "Тайтл 1 — Глава 94",
+        subtitle: "Еще одна глава в каталоге",
+        pages: [
+          makeTestPage("Глава 94 — Страница 1", "#1d3557"),
+          makeTestPage("Глава 94 — Страница 2", "#2a4d7d")
+        ]
+      }
+    };
+
+    const catalogEl = document.getElementById("catalog");
+    const readerEl = document.getElementById("reader");
+    const backBtn = document.getElementById("backBtn");
+    const headerTitle = document.getElementById("headerTitle");
+
+    function renderCatalog() {
+      catalogEl.innerHTML = "";
+      for (const [id, data] of Object.entries(chapters)) {
+        const card = document.createElement("div");
+        card.className = "card";
+        card.innerHTML = `
+          <div>
+            <h3>${data.title}</h3>
+            <p>${data.subtitle}</p>
+          </div>
+          <span class="badge">Читать</span>
+        `;
+        card.onclick = () => openChapter(id);
+        catalogEl.appendChild(card);
+      }
+    }
+
+    function openChapter(id) {
+      const chapter = chapters[id];
+      if (!chapter) return showCatalog();
+
+      catalogEl.style.display = "none";
+      readerEl.style.display = "flex";
+      backBtn.style.display = "block";
+      headerTitle.textContent = chapter.title;
+
+      readerEl.innerHTML = chapter.pages
+        .map(url => `<img src="${url}" loading="lazy" alt="page" />`)
+        .join("");
+      window.scrollTo(0, 0);
+    }
+
+    function showCatalog() {
+      readerEl.style.display = "none";
+      catalogEl.style.display = "block";
+      backBtn.style.display = "none";
+      headerTitle.textContent = "Библиотека";
+    }
+
+    renderCatalog();
+
+    window.addEventListener('load', function() {
+      const tg = window.Telegram && window.Telegram.WebApp;
+      if (tg) {
+        tg.ready();
+        tg.expand();
+        const startParam = tg.initDataUnsafe && tg.initDataUnsafe.start_param;
+        if (startParam && chapters[startParam]) {
+          openChapter(startParam);
+        }
+      }
+    });
+  </script>
+</body>
+</html>
+
