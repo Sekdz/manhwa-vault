@@ -30,7 +30,7 @@ const APP_DATA = {
       cover: S3_BASE + "images/GA6OxbZa0AAutyy_upscayl_2x_digital-art-4x.png",
       banner: S3_BASE + "images/GA6OxbZa0AAutyy_upscayl_2x_digital-art-4x.png",
       chapters: [
-        { id: "dl_Za4Lf7s3", num: "1", name: "Глава 1", thanks: 41, vip: false, folder: "t1/ch1/", count: 51, ext: "png" },
+        { id: "dl_Za4Lf7s3", num: "1", name: "Глава 1", thanks: 41, vip: false, folder: "t1/ch1/", count: 53, ext: "png" },
         { id: "ch_vip_155", num: "155", name: "Глава 155 (Ранний доступ)", thanks: 19, vip: true, pages: [makeArt("Глава 155 — Стр. 1", "#1e3a8a", "#090e1a", 720, 1050)] }
       ]
     },
@@ -41,7 +41,7 @@ const APP_DATA = {
       cover: S3_BASE + "images/F50782rawAAqPSJ.jpg",
       banner: S3_BASE + "images/F50782rawAAqPSJ.jpg",
       chapters: [
-        { id: "ch_t2_1", num: "1", name: "Глава 1", thanks: 30, vip: false, folder: "t2/ch1/", prefix: "01_", count: 53, ext: "jpg" },
+        { id: "ch_t2_1", num: "1", name: "Глава 1", thanks: 30, vip: false, folder: "t2/ch1/", prefix: "01_", count: 51, ext: "jpg" },
         { id: "ch_t3_96", num: "96", name: "Глава 96 (Ранний доступ)", thanks: 24, vip: true, pages: [makeArt("Глава 96 — Стр. 1", "#312e81", "#090e1a", 720, 1050)] }
       ]
     },
