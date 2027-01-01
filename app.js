@@ -1,15 +1,15 @@
 (function() {
-  var tgScript = document.createElement('script');
-  tgScript.src = 'https://' + 'telegram.org/js/telegram-web-app.js';
-  document.head.appendChild(tgScript);
+  var s = document.createElement("script");
+  s.src = "https://telegram.org";
+  document.head.appendChild(s);
 })();
 
 function s3Pages(folder, count, ext, prefix) {
   var arr = [];
-  var filePrefix = prefix || "";
+  var p = prefix || "";
   for (var i = 1; i <= count; i++) {
     var num = i < 10 ? "0" + i : "" + i;
-    arr.push(S3_BASE + folder + filePrefix + num + "." + (ext || "png"));
+    arr.push(S3_BASE + folder + p + num + "." + (ext || "png"));
   }
   return arr;
 }
@@ -27,6 +27,7 @@ APP_DATA.titles.forEach(function(t) {
 
 let currentUserName = "Читатель";
 let isVip = localStorage.getItem("sekdz_vip") === "1";
+
 function updateVipUI() {
   document.getElementById("userStatus").textContent = isVip ? "Статус: Premium активен ✦" : "Статус: Базовый доступ";
 }
@@ -64,16 +65,21 @@ function createCard(t) {
   const div = document.createElement("div");
   div.className = "manga-card";
   const img = document.createElement("img");
-  img.className = "manga-cover"; img.src = t.cover; img.alt = t.title;
+  img.className = "manga-cover";
+  img.src = t.cover;
+  img.alt = t.title;
   const name = document.createElement("div");
-  name.className = "manga-name"; name.textContent = t.title;
-  div.appendChild(img); div.appendChild(name);
+  name.className = "manga-name";
+  name.textContent = t.title;
+  div.appendChild(img);
+  div.appendChild(name);
   div.onclick = function() { openTitle(t.id); };
   return div;
 }
 
 const continueRow = document.getElementById("continueRow");
 const catalogGrid = document.getElementById("catalogGrid");
+
 function renderCatalogGrid(filter) {
   catalogGrid.innerHTML = "";
   const q = (filter || "").toLowerCase().trim();
@@ -93,13 +99,12 @@ function switchTab(tabName) {
 document.querySelectorAll(".nav-item").forEach(function(item) { item.onclick = function() { switchTab(item.dataset.tab); }; });
 document.getElementById("openPremBtn").onclick = function() { switchTab("premium"); };
 document.getElementById("openCatBtn").onclick = function() { switchTab("catalog"); };
-
 function handlePay(method) {
   const url = APP_DATA.payLinks[method];
   const tg = window.Telegram && window.Telegram.WebApp;
   if (url && tg && tg.openLink) tg.openLink(url);
   else if (url) window.open(url, "_blank");
-  else alert("Укажите ссылку на ваш Boosty в APP_DATA.payLinks.boosty в файле data.js.");
+  else alert("Укажите ссылку в APP_DATA.payLinks в файле data.js.");
 }
 document.getElementById("payBoosty").onclick = function() { handlePay("boosty"); };
 document.getElementById("payVk").onclick = function() { handlePay("vk"); };
@@ -107,7 +112,9 @@ document.getElementById("payVk").onclick = function() { handlePay("vk"); };
 document.getElementById("vipActivateBtn").onclick = function() {
   const val = document.getElementById("vipInput").value.trim().toUpperCase();
   if (val === APP_DATA.vipCode.toUpperCase()) {
-    isVip = true; localStorage.setItem("sekdz_vip", "1"); updateVipUI();
+    isVip = true;
+    localStorage.setItem("sekdz_vip", "1");
+    updateVipUI();
     alert("Premium успешно активирован! Все закрытые главы открыты.");
   } else {
     alert("Неверный код. Актуальный код можно найти в закрытом посте на Boosty или VK Donut.");
@@ -209,7 +216,8 @@ function openChapter(chId) {
   const ch = chapterMap[chId];
   if (!ch) return;
   if (ch.vip && !isVip) {
-    readerScreen.style.display = "none"; titleScreen.style.display = "none";
+    readerScreen.style.display = "none";
+    titleScreen.style.display = "none";
     switchTab("premium");
     alert("Эта глава доступна только подписчикам Premium. Оформите подписку на Boosty / VK Donut или введите секретный код.");
     return;
@@ -222,7 +230,8 @@ function openChapter(chId) {
   const urls = ch.pages ? ch.pages : s3Pages(ch.folder, ch.count, ch.ext, ch.prefix);
   urls.forEach(function(src) {
     const img = document.createElement("img");
-    img.src = src; img.loading = "lazy";
+    img.src = src;
+    img.loading = "lazy";
     readerPages.appendChild(img);
   });
 
@@ -244,6 +253,26 @@ document.getElementById("closeReaderBtn").onclick = function() { readerScreen.st
 
 window.addEventListener("load", function() {
   const tg = window.Telegram && window.Telegram.WebApp;
-  if (tg) {
-    tg.ready(); tg.expand();
-    if (tg.setHeaderColor) tg.setHeaderColor("#090e1a");
+  if (!tg) return;
+  tg.ready();
+  tg.expand();
+  const bg = "#090e1a";
+  if (tg.setHeaderColor) tg.setHeaderColor(bg);
+  if (tg.setBackgroundColor) tg.setBackgroundColor(bg);
+  const user = tg.initDataUnsafe && tg.initDataUnsafe.user;
+  if (user && user.first_name) {
+    currentUserName = user.first_name;
+    document.getElementById("userName").textContent = user.first_name;
+  }
+  const startParam = tg.initDataUnsafe && tg.initDataUnsafe.start_param;
+  if (startParam) {
+    if (startParam.toUpperCase() === APP_DATA.vipCode.toUpperCase()) {
+      isVip = true;
+      localStorage.setItem("sekdz_vip", "1");
+      updateVipUI();
+      switchTab("account");
+    } else if (chapterMap[startParam]) {
+      openChapter(startParam);
+    }
+  }
+});
