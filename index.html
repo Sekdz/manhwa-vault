@@ -152,222 +152,166 @@
     </div>
     <div class="reader-pages" id="readerPages"></div>
   </div>
+  <script>
+    (function() {
+      var tgScript = document.createElement('script');
+      tgScript.src = 'https://' + 'telegram.org/js/telegram-web-app.js';
+      document.head.appendChild(tgScript);
+    })();
 
-  <script src="app.js"></script>
+    function makeArt(title, c1, c2, w, h) {
+      var canvas = document.createElement('canvas');
+      canvas.width = w;
+      canvas.height = h;
+      var ctx = canvas.getContext('2d');
+      var grad = ctx.createLinearGradient(0, 0, w, h);
+      grad.addColorStop(0, c1);
+      grad.addColorStop(1, c2);
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, w, h);
+      ctx.fillStyle = 'rgba(255,255,255,0.88)';
+      ctx.font = 'bold ' + Math.round(w / 14) + 'px sans-serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(title, w / 2, h / 2);
+      return canvas.toDataURL('image/png');
+    }
+
+    const CONFIG = {
+      teamName: "BLUE VAULT TEAM",
+      appName: "Vault",
+      logo: makeArt("BV", "#1d4ed8", "#0f172a", 120, 120),
+      payLinks: { boosty: "", vk: "" },
+      banners: [
+        { title: "Баллада о войне", chapterId: "dl_Za4Lf7s3", image: makeArt("БАЛЛАДА О ВОЙНЕ", "#1e3a8a", "#0f172a", 800, 400) },
+        { title: "Дитя дурных кровей", chapterId: "ch_94", image: makeArt("ДИТЯ ДУРНЫХ КРОВЕЙ", "#312e81", "#090e1a", 800, 400) }
+      ],
+      titles: [
+        { title: "Баллада о войне", chapterId: "dl_Za4Lf7s3", cover: makeArt("Баллада", "#1e40af", "#0f172a", 300, 440) },
+        { title: "Дитя дурных кровей", chapterId: "ch_94", cover: makeArt("Дитя кровей", "#1d4ed8", "#172554", 300, 440) },
+        { title: "Месть гончей железной...", chapterId: "dl_Za4Lf7s3", cover: makeArt("Месть гончей", "#2563eb", "#090e1a", 300, 440) }
+      ]
+    };
+
+    const chapters = {
+      "dl_Za4Lf7s3": {
+        title: "Баллада о войне — Глава 96",
+        pages: [
+          makeArt("Глава 96 — Страница 1", "#1e293b", "#0f172a", 720, 1050),
+          makeArt("Глава 96 — Страница 2", "#1e3a8a", "#0f172a", 720, 1050),
+          makeArt("Глава 96 — Страница 3", "#172554", "#090e1a", 720, 1050)
+        ]
+      },
+      "ch_94": {
+        title: "Дитя дурных кровей — Глава 94",
+        pages: [
+          makeArt("Глава 94 — Страница 1", "#1e3a8a", "#090e1a", 720, 1050),
+          makeArt("Глава 94 — Страница 2", "#1e293b", "#090e1a", 720, 1050)
+        ]
+      }
+    };
+
+    document.getElementById("brandLogo").src = CONFIG.logo;
+    document.getElementById("brandSub").textContent = CONFIG.teamName;
+    document.getElementById("brandTitle").textContent = CONFIG.appName;
+
+    let currentBanner = 0;
+    const heroImg = document.getElementById("heroImg");
+    const heroTitle = document.getElementById("heroTitle");
+    const heroDots = document.getElementById("heroDots");
+    const heroBanner = document.getElementById("heroBanner");
+
+    function renderBanner(idx) {
+      currentBanner = idx;
+      const b = CONFIG.banners[idx];
+      heroImg.src = b.image;
+      heroTitle.textContent = b.title;
+      heroBanner.onclick = function() { openChapter(b.chapterId); };
+      heroDots.innerHTML = "";
+      CONFIG.banners.forEach(function(_, i) {
+        const dot = document.createElement("div");
+        dot.className = "dot" + (i === idx ? " active" : "");
+        dot.onclick = function(e) { e.stopPropagation(); renderBanner(i); };
+        heroDots.appendChild(dot);
+      });
+    }
+    renderBanner(0);
+    setInterval(function() { renderBanner((currentBanner + 1) % CONFIG.banners.length); }, 5000);
+
+    function createCard(item) {
+      const div = document.createElement("div");
+      div.className = "manga-card";
+      const img = document.createElement("img");
+      img.className = "manga-cover"; img.src = item.cover; img.alt = item.title;
+      const name = document.createElement("div");
+      name.className = "manga-name"; name.textContent = item.title;
+      div.appendChild(img); div.appendChild(name);
+      div.onclick = function() { openChapter(item.chapterId); };
+      return div;
+    }
+
+    const continueRow = document.getElementById("continueRow");
+    const catalogGrid = document.getElementById("catalogGrid");
+    CONFIG.titles.forEach(function(item) {
+      continueRow.appendChild(createCard(item));
+      catalogGrid.appendChild(createCard(item));
+    });
+
+    function switchTab(tabName) {
+      document.querySelectorAll(".tab-view").forEach(function(el) { el.classList.remove("active"); });
+      document.getElementById("tab-" + tabName).classList.add("active");
+      document.querySelectorAll(".nav-item").forEach(function(el) { el.classList.toggle("active", el.dataset.tab === tabName); });
+    }
+
+    document.querySelectorAll(".nav-item").forEach(function(item) {
+      item.onclick = function() { switchTab(item.dataset.tab); };
+    });
+    document.getElementById("openPremBtn").onclick = function() { switchTab("premium"); };
+    document.getElementById("openCatBtn").onclick = function() { switchTab("catalog"); };
+
+    function handlePay(method) {
+      const url = CONFIG.payLinks[method];
+      const tg = window.Telegram && window.Telegram.WebApp;
+      if (url && tg && tg.openLink) tg.openLink(url);
+      else if (url) window.open(url, "_blank");
+      else alert("Выбран способ: " + (method === "boosty" ? "Boosty" : "VK Donut") + ".\nУкажите ссылку в CONFIG.payLinks.");
+    }
+
+    document.getElementById("payBoosty").onclick = function() { handlePay("boosty"); };
+    document.getElementById("payVk").onclick = function() { handlePay("vk"); };
+
+    const readerScreen = document.getElementById("readerScreen");
+    const readerTitle = document.getElementById("readerTitle");
+    const readerPages = document.getElementById("readerPages");
+
+    function openChapter(id) {
+      const ch = chapters[id];
+      if (!ch) return;
+      readerTitle.textContent = ch.title;
+      readerPages.innerHTML = "";
+      ch.pages.forEach(function(src) {
+        const img = document.createElement("img");
+        img.src = src; img.loading = "lazy";
+        readerPages.appendChild(img);
+      });
+      readerScreen.style.display = "flex";
+      readerScreen.scrollTop = 0;
+    }
+
+    document.getElementById("closeReaderBtn").onclick = function() { readerScreen.style.display = "none"; };
+
+    window.addEventListener("load", function() {
+      const tg = window.Telegram && window.Telegram.WebApp;
+      if (tg) {
+        tg.ready(); tg.expand();
+        if (tg.setHeaderColor) tg.setHeaderColor("#090e1a");
+        if (tg.setBackgroundColor) tg.setBackgroundColor("#090e1a");
+        const user = tg.initDataUnsafe && tg.initDataUnsafe.user;
+        if (user && user.first_name) document.getElementById("userName").textContent = user.first_name;
+        const startParam = tg.initDataUnsafe && tg.initDataUnsafe.start_param;
+        if (startParam && chapters[startParam]) openChapter(startParam);
+      }
+    });
+  </script>
 </body>
 </html>
-(function() {
-  var tgScript = document.createElement('script');
-  tgScript.src = 'https://' + 'telegram.org/js/telegram-web-app.js';
-  document.head.appendChild(tgScript);
-})();
-
-function makeArt(title, c1, c2, w, h) {
-  var canvas = document.createElement('canvas');
-  canvas.width = w;
-  canvas.height = h;
-  var ctx = canvas.getContext('2d');
-  var grad = ctx.createLinearGradient(0, 0, w, h);
-  grad.addColorStop(0, c1);
-  grad.addColorStop(1, c2);
-  ctx.fillStyle = grad;
-  ctx.fillRect(0, 0, w, h);
-  ctx.fillStyle = 'rgba(255,255,255,0.88)';
-  ctx.font = 'bold ' + Math.round(w / 14) + 'px sans-serif';
-  ctx.textAlign = 'center';
-  ctx.textBaseline = 'middle';
-  ctx.fillText(title, w / 2, h / 2);
-  return canvas.toDataURL('image/png');
-}
-
-const CONFIG = {
-  teamName: "BLUE VAULT TEAM",
-  appName: "Vault",
-  logo: makeArt("BV", "#1d4ed8", "#0f172a", 120, 120),
-  payLinks: {
-    boosty: "",
-    vk: ""
-  },
-  banners: [
-    {
-      title: "Баллада о войне",
-      chapterId: "dl_Za4Lf7s3",
-      image: makeArt("БАЛЛАДА О ВОЙНЕ", "#1e3a8a", "#0f172a", 800, 400)
-    },
-    {
-      title: "Дитя дурных кровей",
-      chapterId: "ch_94",
-      image: makeArt("ДИТЯ ДУРНЫХ КРОВЕЙ", "#312e81", "#090e1a", 800, 400)
-    }
-  ],
-  titles: [
-    {
-      title: "Баллада о войне",
-      chapterId: "dl_Za4Lf7s3",
-      cover: makeArt("Баллада", "#1e40af", "#0f172a", 300, 440)
-    },
-    {
-      title: "Дитя дурных кровей",
-      chapterId: "ch_94",
-      cover: makeArt("Дитя кровей", "#1d4ed8", "#172554", 300, 440)
-    },
-    {
-      title: "Месть гончей железной...",
-      chapterId: "dl_Za4Lf7s3",
-      cover: makeArt("Месть гончей", "#2563eb", "#090e1a", 300, 440)
-    }
-  ]
-};
-
-const chapters = {
-  "dl_Za4Lf7s3": {
-    title: "Баллада о войне — Глава 96",
-    pages: [
-      makeArt("Глава 96 — Страница 1", "#1e293b", "#0f172a", 720, 1050),
-      makeArt("Глава 96 — Страница 2", "#1e3a8a", "#0f172a", 720, 1050),
-      makeArt("Глава 96 — Страница 3", "#172554", "#090e1a", 720, 1050)
-    ]
-  },
-  "ch_94": {
-    title: "Дитя дурных кровей — Глава 94",
-    pages: [
-      makeArt("Глава 94 — Страница 1", "#1e3a8a", "#090e1a", 720, 1050),
-      makeArt("Глава 94 — Страница 2", "#1e293b", "#090e1a", 720, 1050)
-    ]
-  }
-};
-
-document.getElementById("brandLogo").src = CONFIG.logo;
-document.getElementById("brandSub").textContent = CONFIG.teamName;
-document.getElementById("brandTitle").textContent = CONFIG.appName;
-
-let currentBanner = 0;
-const heroImg = document.getElementById("heroImg");
-const heroTitle = document.getElementById("heroTitle");
-const heroDots = document.getElementById("heroDots");
-const heroBanner = document.getElementById("heroBanner");
-
-function renderBanner(idx) {
-  currentBanner = idx;
-  const b = CONFIG.banners[idx];
-  heroImg.src = b.image;
-  heroTitle.textContent = b.title;
-  heroBanner.onclick = function() { openChapter(b.chapterId); };
-
-  heroDots.innerHTML = "";
-  CONFIG.banners.forEach(function(_, i) {
-    const dot = document.createElement("div");
-    dot.className = "dot" + (i === idx ? " active" : "");
-    dot.onclick = function(e) {
-      e.stopPropagation();
-      renderBanner(i);
-    };
-    heroDots.appendChild(dot);
-  });
-}
-
-renderBanner(0);
-setInterval(function() {
-  renderBanner((currentBanner + 1) % CONFIG.banners.length);
-}, 5000);
-
-function createCard(item) {
-  const div = document.createElement("div");
-  div.className = "manga-card";
-  const img = document.createElement("img");
-  img.className = "manga-cover";
-  img.src = item.cover;
-  img.alt = item.title;
-  const name = document.createElement("div");
-  name.className = "manga-name";
-  name.textContent = item.title;
-  div.appendChild(img);
-  div.appendChild(name);
-  div.onclick = function() { openChapter(item.chapterId); };
-  return div;
-}
-
-const continueRow = document.getElementById("continueRow");
-const catalogGrid = document.getElementById("catalogGrid");
-CONFIG.titles.forEach(function(item) {
-  continueRow.appendChild(createCard(item));
-  catalogGrid.appendChild(createCard(item));
-});
-
-function switchTab(tabName) {
-  document.querySelectorAll(".tab-view").forEach(function(el) {
-    el.classList.remove("active");
-  });
-  document.getElementById("tab-" + tabName).classList.add("active");
-  document.querySelectorAll(".nav-item").forEach(function(el) {
-    el.classList.toggle("active", el.dataset.tab === tabName);
-  });
-}
-
-document.querySelectorAll(".nav-item").forEach(function(item) {
-  item.onclick = function() { switchTab(item.dataset.tab); };
-});
-document.getElementById("openPremBtn").onclick = function() { switchTab("premium"); };
-document.getElementById("openCatBtn").onclick = function() { switchTab("catalog"); };
-
-function handlePay(method) {
-  const url = CONFIG.payLinks[method];
-  const tg = window.Telegram && window.Telegram.WebApp;
-  if (url && tg && tg.openLink) {
-    tg.openLink(url);
-  } else if (url) {
-    window.open(url, "_blank");
-  } else {
-    alert("Выбран способ: " + (method === "boosty" ? "Boosty" : "VK Donut") + ".\nУкажите ссылку в CONFIG.payLinks в файле app.js.");
-  }
-}
-
-document.getElementById("payBoosty").onclick = function() { handlePay("boosty"); };
-document.getElementById("payVk").onclick = function() { handlePay("vk"); };
-
-const readerScreen = document.getElementById("readerScreen");
-const readerTitle = document.getElementById("readerTitle");
-const readerPages = document.getElementById("readerPages");
-
-function openChapter(id) {
-  const ch = chapters[id];
-  if (!ch) return;
-  readerTitle.textContent = ch.title;
-  readerPages.innerHTML = "";
-  ch.pages.forEach(function(src) {
-    const img = document.createElement("img");
-    img.src = src;
-    img.loading = "lazy";
-    readerPages.appendChild(img);
-  });
-  readerScreen.style.display = "flex";
-  readerScreen.scrollTop = 0;
-}
-
-document.getElementById("closeReaderBtn").onclick = function() {
-  readerScreen.style.display = "none";
-};
-
-window.addEventListener("load", function() {
-  const tg = window.Telegram && window.Telegram.WebApp;
-  if (tg) {
-    tg.ready();
-    tg.expand();
-    if (tg.setHeaderColor) tg.setHeaderColor("#090e1a");
-    if (tg.setBackgroundColor) tg.setBackgroundColor("#090e1a");
-    const user = tg.initDataUnsafe && tg.initDataUnsafe.user;
-    if (user && user.first_name) {
-      document.getElementById("userName").textContent = user.first_name;
-    }
-    const startParam = tg.initDataUnsafe && tg.initDataUnsafe.start_param;
-    if (startParam && chapters[startParam]) {
-      openChapter(startParam);
-    }
-  }
-});
-
-
-
-
-
-
