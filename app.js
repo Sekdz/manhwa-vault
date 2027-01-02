@@ -134,18 +134,6 @@ function handlePay(method) {
 $("payBoosty").onclick = () => handlePay("boosty");
 $("payVk").onclick = () => handlePay("vk");
 
-$("vipActivateBtn").onclick = () => {
-  if ($("vipInput").value.trim().toUpperCase() === APP_DATA.vipCode.toUpperCase()) {
-    isVip = true;
-    localStorage.setItem("sekdz_vip", "1");
-    updateVipUI();
-    haptic("light");
-    alert("Premium активирован! Все закрытые главы открыты.");
-  } else {
-    alert("Неверный код.");
-  }
-};
-
 let sortOldestFirst = true, openedTitle = null;
 
 function renderChaptersList() {
