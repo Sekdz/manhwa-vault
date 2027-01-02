@@ -95,7 +95,24 @@ if (APP_DATA.titles.length > 1) {
 function createCard(t) {
   const div = document.createElement("div");
   div.className = "manga-card";
-  div.innerHTML = `<img class="manga-cover" src="${t.cover}" alt="${t.title}" loading="lazy"><div class="manga-name">${t.title}</div>`;
+
+  const img = document.createElement("img");
+  img.className = "manga-cover";
+  img.alt = t.title;
+  img.loading = "lazy";
+  img.decoding = "async";
+  img.src = t.cover;
+  img.onerror = () => {
+    img.onerror = null;
+    img.src = makeArt(t.title, "#1e40af", "#0f172a", 300, 440);
+  };
+
+  const name = document.createElement("div");
+  name.className = "manga-name";
+  name.textContent = t.title;
+
+  div.appendChild(img);
+  div.appendChild(name);
   div.onclick = () => openTitle(t.id);
   return div;
 }
@@ -234,7 +251,7 @@ function openChapter(chId) {
     $("readerScreen").style.display = "none";
     $("titleScreen").style.display = "none";
     switchTab("premium");
-    alert("Эта глава доступна только Premium. Оформите подписку или введите код.");
+    alert("Эта глава доступна только Premium.");
     return;
   }
 
@@ -280,9 +297,7 @@ window.addEventListener("load", () => {
     $("userName").textContent = u.first_name;
   }
   const sp = tg.initDataUnsafe && tg.initDataUnsafe.start_param;
-  if (chapterMap[sp]) {
-      openChapter(sp);
-    }
+  if (sp && chapterMap[sp]) {
+    openChapter(sp);
   }
 });
-
