@@ -280,13 +280,7 @@ window.addEventListener("load", () => {
     $("userName").textContent = u.first_name;
   }
   const sp = tg.initDataUnsafe && tg.initDataUnsafe.start_param;
-  if (sp) {
-    if (sp.toUpperCase() === APP_DATA.vipCode.toUpperCase()) {
-      isVip = true;
-      localStorage.setItem("sekdz_vip", "1");
-      updateVipUI();
-      switchTab("account");
-    } else if (chapterMap[sp]) {
+  if (chapterMap[sp]) {
       openChapter(sp);
     }
   }
