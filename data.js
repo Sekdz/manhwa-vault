@@ -22,38 +22,5 @@ const APP_DATA = {
     boosty: "https://boosty.to" + "/sekdz",
     vk: "https://vk.ru" + "/sekdz?w=donut_payment-215212114"
   },
-  titles: [
-    {
-      id: "t1",
-      title: "Операция: Настоящая любовь",
-      desc: "Перевод команды SEKDZ TEAM. Новые главы выходят регулярно!",
-      cover: S3_BASE + "images/GA6OxbZa0AAutyy_upscayl_2x_digital-art-4x.png",
-      banner: S3_BASE + "images/GA6OxbZa0AAutyy_upscayl_2x_digital-art-4x.png",
-      chapters: [
-        { id: "dl_Za4Lf7s3", num: "1", name: "Глава 1", thanks: 41, vip: false, folder: "t1/ch1/", count: 53, ext: "png" },
-        { id: "ch_vip_155", num: "155", name: "Глава 155 (Ранний доступ)", thanks: 19, vip: true, pages: [makeArt("Глава 155 — Стр. 1", "#1e3a8a", "#090e1a", 720, 1050)] }
-      ]
-    },
-    {
-      id: "t2",
-      title: "Плачь, а лучше умоляй",
-      desc: "Перевод команды SEKDZ TEAM.",
-      cover: S3_BASE + "images/F50782rawAAqPSJ.jpg",
-      banner: S3_BASE + "images/F50782rawAAqPSJ.jpg",
-      chapters: [
-        { id: "ch_t2_1", num: "1", name: "Глава 1", thanks: 30, vip: false, folder: "t2/ch1/", count: 51, ext: "png" },
-        { id: "ch_t3_96", num: "96", name: "Глава 96 (Ранний доступ)", thanks: 24, vip: true, pages: [makeArt("Глава 96 — Стр. 1", "#312e81", "#090e1a", 720, 1050)] }
-      ]
-    },
-    {
-      id: "t3",
-      title: "Брак со злодеем",
-      desc: "Перевод команды SEKDZ TEAM.",
-      cover: makeArt("Брак со злодеем", "#1e40af", "#0f172a", 300, 440),
-      banner: makeArt("БРАК СО ЗЛОДЕЕМ", "#1e3a8a", "#0f172a", 800, 400),
-      chapters: [
-        { id: "ch_t2_61", num: "61", name: "Глава 61 (Ранний доступ)", thanks: 12, vip: true, pages: [makeArt("Глава 61 — Стр. 1", "#1e3a8a", "#090e1a", 720, 1050)] }
-      ]
-    }
-  ]
+  titles: []
 };
