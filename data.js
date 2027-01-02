@@ -37,18 +37,11 @@ const PROJECTS = [
 ];
 
 const REAL_CHAPTERS = {
+  t6: [
+    { id: "t6_ch246", num: "246", name: "Глава 246", vip: false, folder: "t6/ch246/", count: 83, ext: "jpg", pad: 0 }
+  ],
   t17: [
-    {
-      id: "t17_ch28",
-      num: "28",
-      name: "Глава 28",
-      thanks: 0,
-      vip: false,
-      folder: "t17/ch28/",
-      count: 47,
-      ext: "jpg",
-      pad: 0
-    }
+    { id: "t17_ch28", num: "28", name: "Глава 28", vip: false, folder: "t17/ch28/", count: 47, ext: "jpg", pad: 0 }
   ]
 };
 
