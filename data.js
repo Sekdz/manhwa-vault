@@ -36,6 +36,22 @@ const PROJECTS = [
   "Высшее Общество"
 ];
 
+const REAL_CHAPTERS = {
+  t17: [
+    {
+      id: "t17_ch28",
+      num: "28",
+      name: "Глава 28",
+      thanks: 0,
+      vip: false,
+      folder: "t17/ch28/",
+      count: 47,
+      ext: "jpg",
+      pad: 0
+    }
+  ]
+};
+
 const APP_DATA = {
   teamName: "SEKDZ TEAM",
   logo: makeArt("ST", "#1d4ed8", "#0f172a", 120, 120),
@@ -52,7 +68,7 @@ const APP_DATA = {
       desc: "Перевод команды SEKDZ TEAM.",
       cover: S3_BASE + id + "/cover.png",
       banner: S3_BASE + id + "/cover.png",
-      chapters: [
+      chapters: REAL_CHAPTERS[id] || [
         {
           id: id + "_ch1",
           num: "1",
