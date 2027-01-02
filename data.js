@@ -50,8 +50,8 @@ const APP_DATA = {
       id,
       title,
       desc: "Перевод команды SEKDZ TEAM.",
-      cover: S3_BASE + id + "/1.png",
-      banner: S3_BASE + id + "/1.png",
+      cover: S3_BASE + id + "/cover.png",
+      banner: S3_BASE + id + "/cover.png",
       chapters: [
         {
           id: id + "_ch1",
