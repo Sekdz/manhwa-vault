@@ -1,10 +1,10 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-  <script src="https://telegram.org/js/telegram-web-app.js"></script>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>SEKDZ TEAM</title>
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
   <style>
     :root { --bg-main: #090e1a; --bg-card: #11192c; --border-subtle: rgba(110, 155, 255, 0.14); --accent: #3b82f6; --accent-glow: rgba(59, 130, 246, 0.35); --text-main: #f1f5f9; --text-muted: #8b9bb4; }
     * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
@@ -29,7 +29,7 @@
     .sort-btn { padding: 7px 12px; border-radius: 12px; background: var(--bg-card); border: 1px solid var(--border-subtle); color: var(--text-main); font-size: 13px; font-weight: 600; cursor: pointer; }
     .cards-row { display: flex; gap: 12px; padding: 0 16px; overflow-x: auto; scrollbar-width: none; }
     .cards-row::-webkit-scrollbar { display: none; }
-    .manga-card { flex: 0 0 118px; cursor: pointer; }
+    .manga-card { flex: 0 0 118px; cursor: pointer; display: flex; flex-direction: column; }
     .manga-cover { width: 118px; height: 168px; border-radius: 14px; object-fit: cover; border: 1px solid var(--border-subtle); background: var(--bg-card); display: block; }
     .manga-name { margin-top: 8px; font-size: 13px; font-weight: 700; line-height: 1.25; color: var(--text-main); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
     .tab-view { display: none; }
@@ -51,8 +51,6 @@
     .info-card { margin: 12px 16px; padding: 18px; border-radius: 18px; background: var(--bg-card); border: 1px solid var(--border-subtle); }
     .info-card h2 { font-size: 17px; margin-bottom: 6px; }
     .info-card p { font-size: 13px; color: var(--text-muted); line-height: 1.5; }
-    .code-row { display: flex; gap: 8px; margin-top: 12px; }
-    .code-input { flex: 1; background: #090e1a; border: 1px solid var(--border-subtle); border-radius: 12px; padding: 10px 12px; color: #fff; font-size: 14px; outline: none; }
     .bottom-nav { position: fixed; left: 14px; right: 14px; bottom: 14px; z-index: 50; height: 64px; border-radius: 22px; background: rgba(13, 21, 38, 0.85); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border: 1px solid rgba(110, 155, 255, 0.16); display: flex; justify-content: space-around; align-items: center; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.55); }
     .nav-item { display: flex; flex-direction: column; align-items: center; gap: 4px; color: var(--text-muted); font-size: 11px; font-weight: 600; cursor: pointer; padding: 6px 12px; border-radius: 14px; }
     .nav-item.active { color: var(--accent); }
@@ -70,10 +68,9 @@
     .chapter-item { margin: 0 16px 10px; padding: 14px 16px; border-radius: 14px; background: var(--bg-card); border: 1px solid var(--border-subtle); display: flex; justify-content: space-between; align-items: center; cursor: pointer; }
     .chapter-name { font-size: 14px; font-weight: 700; }
     .chapter-right { display: flex; align-items: center; gap: 10px; }
-    .chapter-views { font-size: 12px; color: var(--text-muted); display: flex; align-items: center; gap: 4px; }
     .chapter-tag { font-size: 11px; font-weight: 700; padding: 4px 8px; border-radius: 8px; background: rgba(59, 130, 246, 0.16); color: var(--accent); }
     .chapter-tag.vip { background: rgba(249, 115, 22, 0.18); color: #fb923c; }
-    .reader-pages img { width: 100%; max-width: 720px; display: block; margin: 0 auto; }
+    .reader-pages img { width: 100%; max-width: 720px; display: block; margin: 0 auto; min-height: 200px; background: #11192c; }
     .reader-controls { max-width: 720px; margin: 24px auto 0; padding: 0 16px; width: 100%; }
     .top-actions-row { display: flex; justify-content: flex-end; align-items: center; gap: 12px; margin-bottom: 14px; }
     .circle-btn { width: 46px; height: 46px; border-radius: 50%; background: var(--bg-card); border: 1px solid var(--border-subtle); color: var(--text-main); font-size: 18px; display: flex; align-items: center; justify-content: center; cursor: pointer; }
@@ -137,6 +134,7 @@
         <div class="pay-sub">Подписка ВКонтакте</div>
       </div>
     </div>
+  </div>
 
   <div id="tab-account" class="tab-view">
     <div class="info-card">
@@ -201,6 +199,3 @@
   <script src="app.js"></script>
 </body>
 </html>
-
-
-
