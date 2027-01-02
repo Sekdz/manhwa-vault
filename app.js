@@ -1,19 +1,14 @@
 const $ = (id) => document.getElementById(id);
 const tg = window.Telegram && window.Telegram.WebApp;
 
-// --- Telegram init (синхронно, SDK уже в <head>) ---
 function initTelegram() {
   if (!tg) return;
   tg.ready();
   tg.expand();
   if (tg.setHeaderColor) tg.setHeaderColor("#090e1a");
   if (tg.setBackgroundColor) tg.setBackgroundColor("#090e1a");
-
-  // Тема
   applyTheme(tg.themeParams);
   tg.onEvent("themeChanged", () => applyTheme(tg.themeParams));
-
-  // BackButton
   tg.BackButton.onClick(() => {
     if ($("readerScreen").style.display === "flex") {
       $("readerScreen").style.display = "none";
@@ -30,7 +25,6 @@ function initTelegram() {
 function applyTheme(p) {
   if (!p) return;
   const root = document.documentElement;
-  // Оставляем свою тёмную палитру, но подхватываем акцент и текст из Telegram
   if (p.button_color) root.style.setProperty("--accent", p.button_color);
   if (p.text_color) root.style.setProperty("--text-main", p.text_color);
   if (p.hint_color) root.style.setProperty("--text-muted", p.hint_color);
@@ -43,7 +37,6 @@ function haptic(type) {
   }
 }
 
-// --- Данные ---
 function s3Pages(folder, count, ext, prefix, pad) {
   const arr = [], p = prefix || "";
   const digits = pad !== undefined ? pad : 2;
@@ -79,7 +72,6 @@ updateVipUI();
 $("brandLogo").src = APP_DATA.logo;
 $("brandSub").textContent = APP_DATA.teamName;
 
-// --- Баннер ---
 let currentBanner = 0;
 function renderBanner(idx) {
   currentBanner = idx;
@@ -100,7 +92,6 @@ if (APP_DATA.titles.length > 1) {
   setInterval(() => renderBanner((currentBanner + 1) % APP_DATA.titles.length), 5000);
 }
 
-// --- Карточки ---
 function createCard(t) {
   const div = document.createElement("div");
   div.className = "manga-card";
@@ -120,7 +111,6 @@ APP_DATA.titles.forEach((t) => $("continueRow").appendChild(createCard(t)));
 renderCatalogGrid("");
 $("searchInput").oninput = (e) => renderCatalogGrid(e.target.value);
 
-// --- Табы ---
 function switchTab(tabName) {
   document.querySelectorAll(".tab-view").forEach((el) => el.classList.remove("active"));
   $("tab-" + tabName).classList.add("active");
@@ -135,7 +125,6 @@ document.querySelectorAll(".nav-item").forEach((el) => {
 $("openPremBtn").onclick = () => switchTab("premium");
 $("openCatBtn").onclick = () => switchTab("catalog");
 
-// --- Оплата ---
 function handlePay(method) {
   const url = APP_DATA.payLinks[method];
   if (!url) return alert("Укажите ссылку в APP_DATA.payLinks.");
@@ -145,7 +134,6 @@ function handlePay(method) {
 $("payBoosty").onclick = () => handlePay("boosty");
 $("payVk").onclick = () => handlePay("vk");
 
-// --- VIP (пока локально; в блоке A перенесём на сервер) ---
 $("vipActivateBtn").onclick = () => {
   if ($("vipInput").value.trim().toUpperCase() === APP_DATA.vipCode.toUpperCase()) {
     isVip = true;
@@ -158,7 +146,6 @@ $("vipActivateBtn").onclick = () => {
   }
 };
 
-// --- Тайтл ---
 let sortOldestFirst = true, openedTitle = null;
 
 function renderChaptersList() {
@@ -205,7 +192,6 @@ $("closeTitleBtn").onclick = () => {
   if (tg && tg.BackButton) tg.BackButton.hide();
 };
 
-// --- Ридер ---
 let activeChapter = null;
 
 function updateThanksUI() {
@@ -296,7 +282,6 @@ $("closeReaderBtn").onclick = () => {
   if (tg && tg.BackButton) tg.BackButton.hide();
 };
 
-// --- Init ---
 initTelegram();
 
 window.addEventListener("load", () => {
@@ -316,8 +301,6 @@ window.addEventListener("load", () => {
     } else if (chapterMap[sp]) {
       openChapter(sp);
     }
-  }
-});
   }
 });
 
