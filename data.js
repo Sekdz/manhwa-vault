@@ -35,7 +35,6 @@ const APP_DATA = {
       ]
     },
     {
-         {
       id: "t2",
       title: "Плачь, а лучше умоляй",
       desc: "Перевод команды SEKDZ TEAM.",
