@@ -1,4 +1,4 @@
-const S3_BASE = "https://twcstorage.ru" + "/sekdz/";
+const S3_BASE = "https://twcstorage.ru";
 
 function makeArt(title, c1, c2, w, h) {
   var c = document.createElement("canvas");
